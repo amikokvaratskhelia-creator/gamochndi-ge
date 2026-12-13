@@ -48,12 +48,12 @@ function gmQuizWa(D, L, biz, res){
     chat: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"></path></svg>'
   };
   var T = L === 'en' ? {
-    chip: 'Free check', meta: '2 min · 13 questions', h: 'First, tell us about your business', sub: 'Then you will see one question per screen.',
+    chip: 'Free check', meta: '2 min · 13 questions', ih: '13 short questions, one per screen', isub: 'Answer yes, no or not sure. At the end you see your score out of 100.', h: 'See your result', sub: 'Last step: leave your contact details and your score appears right away.', go: 'See my result',
     person: 'Your name', biz: 'Business name', type: 'Business type', email: 'Email', phone: 'Phone', start: 'Start',
     phPerson: 'e.g. Nino', phBiz: 'e.g. Ia Salon',
     agree: 'I agree that Gamochndi may contact me by email or phone about this result. My data will not be used for anything else.'
   } : {
-    chip: 'უფასო შემოწმება', meta: '2 წუთი · 13 კითხვა', h: 'ჯერ გაგვაცანით თქვენი ბიზნესი', sub: 'შემდეგ თითო ეკრანზე თითო კითხვა გამოჩნდება.',
+    chip: 'უფასო შემოწმება', meta: '2 წუთი · 13 კითხვა', ih: '13 მოკლე კითხვა, თითო ეკრანზე თითო', isub: 'პასუხობთ: დიახ, არა ან არ ვიცი. ბოლოს ნახავთ ქულას 100-დან.', h: 'ნახეთ შედეგი', sub: 'ბოლო ნაბიჯი: დაგვიტოვეთ კონტაქტი და ქულა მაშინვე გამოჩნდება.', go: 'შედეგის ნახვა',
     person: 'თქვენი სახელი', biz: 'ბიზნესის სახელი', type: 'ბიზნესის ტიპი', email: 'მეილი', phone: 'ტელეფონი', start: 'დაწყება',
     phPerson: 'მაგ. ნინო', phBiz: 'მაგ. სალონი „ია“',
     agree: 'ვეთანხმები, რომ Gamochndi დამიკავშირდეს მეილით ან ტელეფონით ამ შედეგის შესახებ. ჩემს მონაცემებს სხვა მიზნით არ გამოიყენებენ.'
@@ -85,11 +85,19 @@ function gmQuizWa(D, L, biz, res){
   }
   function focusTop() { var r = root.getBoundingClientRect(); if (r.top < 70 || r.top > window.innerHeight * 0.6) window.scrollTo({ top: window.scrollY + r.top - 90, behavior: 'smooth' }); }
 
-  function renderForm(err) {
-    var f = state.f;
-    var opts = U.types.map(function (o) { return '<option' + (f.type === o ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('');
+  function renderIntro() {
     holder.innerHTML = '<form class="form" novalidate>' +
       '<div class="qz-top"><span class="qz-chip">' + T.chip + '</span><span class="qz-count">' + T.meta + '</span></div>' +
+      '<h2 class="h3">' + T.ih + '</h2><p class="p" style="margin-top:-8px">' + T.isub + '</p>' +
+      '<button class="btn btn-gold" type="submit" style="width:100%">' + T.start + ICON.arrow + '</button></form>';
+    holder.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); state.step = 1; render(); });
+  }
+
+  function renderContact(err) {
+    var f = state.f;
+    var opts = U.types.map(function (o) { return '<option' + (f.type === o ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('');
+    openLayer('<form class="form" novalidate>' +
+      '<div class="qz-top"><span class="qz-chip">' + T.chip + '</span>' + CLOSE + '</div>' +
       '<h2 class="h3">' + T.h + '</h2><p class="p" style="margin-top:-8px">' + T.sub + '</p>' +
       '<div class="form-row"><div class="field"><label for="q-person">' + T.person + '</label><input id="q-person" name="person" autocomplete="name" value="' + esc(f.person) + '" placeholder="' + T.phPerson + '"></div>' +
       '<div class="field"><label for="q-biz">' + T.biz + '</label><input id="q-biz" name="business" autocomplete="organization" value="' + esc(f.business) + '" placeholder="' + T.phBiz + '"></div></div>' +
@@ -98,8 +106,8 @@ function gmQuizWa(D, L, biz, res){
       '<div class="field"><label for="q-phone">' + T.phone + '</label><input id="q-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" value="' + esc(f.phone) + '" placeholder="5XX XX XX XX"></div></div>' +
       '<label class="check-row"><input type="checkbox" name="agree"' + (f.agree ? ' checked' : '') + '><span>' + T.agree + ' <a href="mailto:gamochndi@gmail.com" style="color:var(--gold)">gamochndi@gmail.com</a></span></label>' +
       (err ? '<p class="form-err" role="alert">' + esc(err) + '</p>' : '') +
-      '<button class="btn btn-gold" type="submit" style="width:100%">' + T.start + ICON.arrow + '</button></form>';
-    var form = holder.querySelector('form');
+      '<button class="btn btn-gold" type="submit" style="width:100%">' + T.go + ICON.arrow + '</button></form>', T.h);
+    var form = ov.querySelector('form');
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var fd = new FormData(form);
@@ -111,8 +119,8 @@ function gmQuizWa(D, L, biz, res){
       else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f2.email)) { er = U.errEmail; field = 'email'; }
       else if (f2.phone.replace(/\D/g, '').length < 9) { er = U.errPhone; field = 'phone'; }
       else if (!f2.agree) { er = U.errAgree; field = 'agree'; }
-      if (er) { renderForm(er); var el = holder.querySelector('[name="' + field + '"]'); if (el) el.focus(); return; }
-      state.step = 1; render();
+      if (er) { renderContact(er); var el = ov.querySelector('[name="' + field + '"]'); if (el) el.focus(); return; }
+      state.step = 'r'; render();
     });
   }
 
@@ -138,7 +146,7 @@ function gmQuizWa(D, L, biz, res){
         b.classList.add('on');
         state.ans[key] = b.getAttribute('data-v');
         var nv = gmQuizVisible(D, state.ans);
-        setTimeout(function () { state.step = idx + 2 > nv.length ? 'r' : idx + 2; render(); }, 260);
+        setTimeout(function () { state.step = idx + 2 > nv.length ? 'c' : idx + 2; render(); }, 260);
       });
     });
     ov.querySelector('.qz-back').addEventListener('click', function () { if (idx === 0) { closeLayer(); return; } state.step = idx; render(); });
@@ -153,9 +161,11 @@ function gmQuizWa(D, L, biz, res){
       var a = state.ans[gi + '_' + qi], sk = noSite && (g.needSite || x.needSite);
       flat.push(x.q[L] + ' → ' + (sk ? '—' : (a === '1' ? U.yes : (a === '0' ? U.no : U.dk))));
     }); });
-    var data = { 'form-name': 'leads', lang: L, person: state.f.person, business: state.f.business, type: state.f.type, email: state.f.email,
+    var data = { 'form-name': 'leads', _subject: 'gamochndi.ge: უფასო შემოწმება, ' + state.f.business, lang: L, person: state.f.person, business: state.f.business, type: state.f.type, email: state.f.email,
                  phone: state.f.phone, score: res.score + '/100', missing: res.fixes.join('; '), answers: flat.join('\n'), consent: 'yes ' + new Date().toISOString() };
-    try { fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString() }).catch(function () {}); } catch (e) {}
+    var url = window.GM_FORM_URL || 'https://formspree.io/f/FORM_ID';
+    try { fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { if (r.ok && window.gmLead) window.gmLead(); }).catch(function () {}); } catch (e) {}
   }
 
   function renderResult() {
@@ -179,6 +189,6 @@ function gmQuizWa(D, L, biz, res){
     ov.querySelector('[data-again]').addEventListener('click', function () { state = { step: 1, f: state.f, ans: {}, sent: false }; render(); });
   }
 
-  function render() { if (state.step === 0) { if (ov) closeLayer(); return; } if (state.step === 'r') renderResult(); else renderQ(); }
-  renderForm();
+  function render() { if (state.step === 0) { if (ov) closeLayer(); return; } if (state.step === 'r') renderResult(); else if (state.step === 'c') renderContact(); else renderQ(); }
+  renderIntro();
 })();

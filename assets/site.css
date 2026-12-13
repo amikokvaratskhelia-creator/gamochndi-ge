@@ -616,15 +616,21 @@ a.card.feat:hover .h3{color:var(--gold)}
 .quote blockquote{margin:0}
 .quote figcaption{font-size:15px;color:var(--muted)}.quote figcaption b{color:var(--text)}
 
-.langp{position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:40;width:min(560px,calc(100% - 16px));margin-bottom:8px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:12px 44px 12px 16px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:15px}
-.langp p{margin:0;flex:1 1 160px;font-weight:600}
-.langp-b{display:flex;gap:8px}
-.langp-b button{height:40px;padding:0 16px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--text)}
-.langp-b .langp-en{background:var(--gold);color:var(--on-gold);border-color:var(--gold)}
-.langp-x{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:22px;line-height:1;cursor:pointer}
-.langp button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+
+
+
+
+
+
 @media (max-width: 359px){.mbar{gap:8px;padding-left:10px;padding-right:10px}.mbar a{gap:6px}.mbar .mb-wa{font-size:13px}}
 @media (max-width: 720px){.h2-long{font-size:clamp(20px,6.6vw,30px)}}/* 2026-12-11: Georgian headings on phones: no clipped descenders */
 .gw{padding-bottom:.14em;margin-bottom:-.14em}
 @media (max-width: 720px){.h1{font-size:clamp(32px,9.4vw,40px);line-height:1.2;margin:22px 0 22px}.h1 .w{margin-right:.22em}}
 @media (max-width: 400px){.mbar{gap:8px;padding-left:12px;padding-right:12px}.mbar a{gap:7px;font-size:14px}.mbar .mb-wa{font-size:13.5px}}
+
+.demo-line{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:20px 0 0;padding:14px 18px;border:1px solid var(--line);border-radius:16px;background:var(--card);font-size:15px;line-height:1.45}
+.demo-line b{color:var(--gold)}
+.demo-line .btn{padding:10px 16px;font-size:14px}
+.plans-3+.demo-line,.demo-line+.plans{margin-top:20px}
+.demo-line.rv{margin:0 0 24px}
