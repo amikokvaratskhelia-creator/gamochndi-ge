@@ -163,7 +163,7 @@ function gmQuizWa(D, L, biz, res){
     }); });
     var data = { 'form-name': 'leads', _subject: 'gamochndi.ge: უფასო შემოწმება, ' + state.f.business, lang: L, person: state.f.person, business: state.f.business, type: state.f.type, email: state.f.email,
                  phone: state.f.phone, score: res.score + '/100', missing: res.fixes.join('; '), answers: flat.join('\n'), consent: 'yes ' + new Date().toISOString() };
-    var url = window.GM_FORM_URL || 'https://formspree.io/f/FORM_ID';
+    var url = window.GM_FORM_URL || 'https://formspree.io/f/xnpvdowb';
     try { fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
       .then(function (r) { if (r.ok && window.gmLead) window.gmLead(); }).catch(function () {}); } catch (e) {}
   }
