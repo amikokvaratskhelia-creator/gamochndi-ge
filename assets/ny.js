@@ -13,11 +13,20 @@
     '@media (max-width:480px){#ny-bar{font-size:12.5px;padding:6px 10px;text-align:left}}' +
     '#ny-bar .ny-snow{flex:none;border:0;background:rgba(11,11,13,.12);color:#0B0B0D;border-radius:999px;width:26px;height:26px;padding:0;cursor:pointer;font-size:13px;line-height:26px}#ny-bar .ny-snow[aria-pressed="false"]{opacity:.4}' +
     '#ny-snow{position:fixed;inset:0;width:100%;height:100%;z-index:55;pointer-events:none}' +
-    '#ny-deer{position:fixed;left:16px;bottom:14px;z-index:25;width:50px;height:50px;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}#ny-deer svg{display:block;width:100%;height:100%}' +
-    '#ny-deer .ny-nose{animation:nyNose 2.4s ease-in-out infinite}#ny-deer .ny-body{animation:nyBob 6s ease-in-out infinite}' +
-    '@keyframes nyNose{0%,100%{opacity:1}50%{opacity:.55}}@keyframes nyBob{0%,86%,100%{transform:translateY(0)}90%{transform:translateY(-3px)}94%{transform:translateY(0)}}' +
-    '@media (prefers-reduced-motion: reduce){#ny-deer .ny-nose,#ny-deer .ny-body{animation:none}}' +
-    '@media (max-width:720px){#ny-deer{width:38px;height:38px;left:10px;bottom:calc(92px + env(safe-area-inset-bottom))}}';
+    '#ny-deer{position:fixed;left:0;bottom:12px;z-index:25;width:88px;height:80px;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35));transform:translateX(-120px);animation:nyRun 17s linear infinite;animation-delay:1.5s}' +
+    '#ny-deer svg{display:block;width:100%;height:100%;overflow:visible}' +
+    '#ny-deer .ny-bob{animation:nyBob .42s ease-in-out infinite}' +
+    '#ny-deer .ny-head{transform-origin:88px 30px;animation:nyHead .84s ease-in-out infinite}' +
+    '#ny-deer .ny-leg{animation:nyLeg .42s ease-in-out infinite alternate}#ny-deer .ny-leg.b{animation-delay:-.21s}' +
+    '#ny-deer .ny-lf .ny-leg{transform-origin:79px 59px}#ny-deer .ny-lb .ny-leg{transform-origin:43px 57px}' +
+    '#ny-deer .ny-nose{animation:nyNose 1.6s ease-in-out infinite}' +
+    '@keyframes nyRun{0%{transform:translateX(-120px)}62%{transform:translateX(calc(100vw + 40px))}100%{transform:translateX(calc(100vw + 40px))}}' +
+    '@keyframes nyBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}' +
+    '@keyframes nyHead{0%,100%{transform:rotate(0)}50%{transform:rotate(-5deg)}}' +
+    '@keyframes nyLeg{from{transform:rotate(-28deg)}to{transform:rotate(26deg)}}' +
+    '@keyframes nyNose{0%,100%{opacity:1}50%{opacity:.5}}' +
+    '@media (prefers-reduced-motion: reduce){#ny-deer{animation:none;transform:translateX(14px)}#ny-deer *{animation:none!important}}' +
+    '@media (max-width:720px){#ny-deer{width:66px;height:60px;bottom:calc(90px + env(safe-area-inset-bottom));animation-duration:13s}}';
   document.head.appendChild(st);
   var bar = document.createElement('div'); bar.id = 'ny-bar';
   bar.innerHTML = '<span>' + T.txt + '</span><a href="https://wa.me/995593519476?text=' + encodeURIComponent(T.wa) + '" rel="noopener" target="_blank">' + T.btn + '</a>';
@@ -29,23 +38,12 @@
   var KEY = 'ny-snow', snowOn = !calm;
   try { var saved = localStorage.getItem(KEY); if (saved === '0') snowOn = false; if (saved === '1') snowOn = true; } catch (e) {}
   bar.insertAdjacentHTML('beforeend', '<button type="button" class="ny-snow" aria-pressed="' + snowOn + '" title="' + (snowOn ? T.snowOn : T.snowOff) + '" aria-label="' + (snowOn ? T.snowOn : T.snowOff) + '">❄</button>');
-  /* small reindeer, bottom left (the chat button is bottom right) */
+  /* small reindeer that runs along the bottom now and then (passes behind the chat button) */
   var deer = document.createElement('div'); deer.id = 'ny-deer'; deer.setAttribute('aria-hidden', 'true');
-  deer.innerHTML = '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><g class="ny-body">' +
-    '<path d="M44 15c-1-5-3-8-6-11M41 9l-5 0M44 15c2-5 5-8 9-10M49 9l4 3" fill="none" stroke="#7A4A22" stroke-width="2.2" stroke-linecap="round"/>' +
-    '<rect x="17" y="43" width="3.4" height="15" rx="1.7" fill="#8F5A2C"/><rect x="23" y="44" width="3.4" height="14" rx="1.7" fill="#A66B37"/>' +
-    '<rect x="36" y="44" width="3.4" height="14" rx="1.7" fill="#A66B37"/><rect x="41" y="43" width="3.4" height="15" rx="1.7" fill="#8F5A2C"/>' +
-    '<ellipse cx="30" cy="39" rx="17" ry="9.5" fill="#B97A44"/><ellipse cx="29" cy="43" rx="11" ry="4.2" fill="#D9A877"/>' +
-    '<circle cx="13.5" cy="35" r="3" fill="#F2E3CF"/>' +
-    '<path d="M38 35l6-14 7 2-4 16z" fill="#B97A44"/>' +
-    '<path d="M38.5 31.5c3 1.6 6.5 2.1 9.5 1.6l-.8 3.6c-3.2.4-6.6-.2-9.8-1.8z" fill="#FFD400"/><path d="M44 34l-1.5 7 3 .4 .6-6.6z" fill="#FF7A1A"/>' +
-    '<ellipse cx="49" cy="20" rx="7" ry="5" fill="#B97A44"/><ellipse cx="55" cy="22.5" rx="5" ry="3.6" fill="#C98A55"/>' +
-    '<ellipse cx="43.5" cy="16.5" rx="3.4" ry="1.6" transform="rotate(-28 43.5 16.5)" fill="#8F5A2C"/>' +
-    '<circle cx="49.5" cy="18.5" r="1.2" fill="#0B0B0D"/>' +
-    '<circle class="ny-nose" cx="59.6" cy="22.2" r="2.6" fill="#FF3D3D"/></g></svg>';
+  deer.innerHTML = '<svg viewBox="0 0 120 92" xmlns="http://www.w3.org/2000/svg"><g class="ny-bob"><g class="ny-lf"><g class="ny-leg b"><path d="M76 58h5l-.6 15-1 12h-4.2l.6-12z" fill="#7E4C27"/><rect x="75" y="84" width="6.4" height="3.6" rx="1.2" fill="#3A2312"/></g></g><g class="ny-lb"><g class="ny-leg "><path d="M40 58h5l-.6 15-1 12h-4.2l.6-12z" fill="#7E4C27"/><rect x="39" y="84" width="6.4" height="3.6" rx="1.2" fill="#3A2312"/></g></g><path d="M33 37c-7-4-11 0-8 4 2 2 5 1 8-1z" fill="#F2E3CF"/><path d="M30 44c0-11 14-15 32-14 14 1 24 3 26 13s-8 17-26 17-32-4-32-16z" fill="#A8683A"/><path d="M40 53c10 6 32 6 42-2-6 7-32 9-42 2z" fill="#D9A877"/><path d="M76 38c4-9 8-17 13-21l9 4c-4 7-7 16-10 25z" fill="#A8683A"/><path d="M78 37c6 2 12 2 17-2l2 5c-6 5-13 5-20 2z" fill="#FFD400"/><path d="M85 41l-3 11 4 1 3-11z" fill="#FF7A1A"/><g class="ny-head"><path d="M93 11c-2-5-5-9-9-11M89 4c-3 0-6 1-8 3M98 10c2-6 5-9 10-11M102 3c3 0 5 2 7 4" fill="none" stroke="#6B3F1D" stroke-width="2.6" stroke-linecap="round"/><path d="M90 15c-4-4-8-4-10-2 3 3 7 4 10 4z" fill="#8F5A2C"/><path d="M88 15c6-5 16-4 20 2 3 4 2 8-2 9-5 1-10-1-14-1-4-1-6-6-4-10z" fill="#B97A44"/><ellipse cx="105" cy="22" rx="5" ry="3.8" fill="#C98A55"/><circle cx="97" cy="16" r="1.5" fill="#0B0B0D"/><circle cx="97.5" cy="15.4" r=".5" fill="#fff"/><circle class="ny-nose" cx="110" cy="21" r="3.2" fill="#FF3D3D"/></g><g class="ny-lf"><g class="ny-leg "><path d="M78 58h5l-.6 15-1 12h-4.2l.6-12z" fill="#96592F"/><rect x="77" y="84" width="6.4" height="3.6" rx="1.2" fill="#3A2312"/></g></g><g class="ny-lb"><g class="ny-leg b"><path d="M42 58h5l-.6 15-1 12h-4.2l.6-12z" fill="#96592F"/><rect x="41" y="84" width="6.4" height="3.6" rx="1.2" fill="#3A2312"/></g></g></g></svg>';
   document.body.appendChild(deer);
 
-  /* light snow on a canvas, few flakes, paused when the tab is hidden */
+  /* light snow on a canvas, paused when the tab is hidden */
   var cv = null, ctx, flakes = [], raf = 0, W = 0, H = 0, dpr = 1;
   function size() { dpr = Math.min(window.devicePixelRatio || 1, 2); W = window.innerWidth; H = window.innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
   function flake(top) { return { x: Math.random() * W, y: top ? -10 : Math.random() * H, r: 0.8 + Math.random() * 1.8, s: 0.25 + Math.random() * 0.55, d: Math.random() * 6.28, a: 0.25 + Math.random() * 0.4 }; }
@@ -67,7 +65,7 @@
     }
     cv.style.display = '';
     ctx.fillStyle = '#FFFFFF';
-    var n = W < 720 ? 16 : 34; flakes = [];
+    var n = W < 720 ? 45 : 95; flakes = [];
     for (var i = 0; i < n; i++) flakes.push(flake(false));
     if (!raf) raf = requestAnimationFrame(tick);
   }
