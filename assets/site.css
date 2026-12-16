@@ -616,21 +616,38 @@ a.card.feat:hover .h3{color:var(--gold)}
 .quote blockquote{margin:0}
 .quote figcaption{font-size:15px;color:var(--muted)}.quote figcaption b{color:var(--text)}
 
-
-
-
-
-
-
-
+.langp{position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:40;width:min(560px,calc(100% - 16px));margin-bottom:8px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:12px 44px 12px 16px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:15px}
+.langp p{margin:0;flex:1 1 160px;font-weight:600}
+.langp-b{display:flex;gap:8px}
+.langp-b button{height:40px;padding:0 16px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--text)}
+.langp-b .langp-en{background:var(--gold);color:var(--on-gold);border-color:var(--gold)}
+.langp-x{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:22px;line-height:1;cursor:pointer}
+.langp button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media (max-width: 359px){.mbar{gap:8px;padding-left:10px;padding-right:10px}.mbar a{gap:6px}.mbar .mb-wa{font-size:13px}}
 @media (max-width: 720px){.h2-long{font-size:clamp(20px,6.6vw,30px)}}/* 2026-12-11: Georgian headings on phones: no clipped descenders */
 .gw{padding-bottom:.14em;margin-bottom:-.14em}
 @media (max-width: 720px){.h1{font-size:clamp(32px,9.4vw,40px);line-height:1.2;margin:22px 0 22px}.h1 .w{margin-right:.22em}}
 @media (max-width: 400px){.mbar{gap:8px;padding-left:12px;padding-right:12px}.mbar a{gap:7px;font-size:14px}.mbar .mb-wa{font-size:13.5px}}
 
-.demo-line{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:20px 0 0;padding:14px 18px;border:1px solid var(--line);border-radius:16px;background:var(--card);font-size:15px;line-height:1.45}
-.demo-line b{color:var(--gold)}
-.demo-line .btn{padding:10px 16px;font-size:14px}
-.plans-3+.demo-line,.demo-line+.plans{margin-top:20px}
-.demo-line.rv{margin:0 0 24px}
+/* calculator + free demo (2026-12-16) */
+.calc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.calc-card,.calc-res{padding:32px;display:flex;flex-direction:column;gap:18px}
+.calc-note{font-size:14px;color:var(--muted);margin:-6px 0 0;min-height:1em}
+.cr-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.cr-row span,.cr-pay span{color:var(--muted);font-size:15px}
+.cr-row b{font-size:24px;white-space:nowrap}.cr-big b{font-size:34px;color:var(--gold)}
+.cr-pay{display:flex;flex-direction:column;gap:4px;padding:18px 20px;border-radius:16px;background:var(--gold);color:var(--on-gold)}
+.cr-pay span{color:inherit;opacity:.8}.cr-pay b{font-size:28px;line-height:1.2}
+.cr-cmp ul,.demo-pts{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.cr-cmp li,.demo-pts li{position:relative;padding-left:24px}
+.cr-cmp li:before,.demo-pts li:before{content:"";position:absolute;left:2px;top:.45em;width:12px;height:7px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
+.demo-pts{margin-top:24px;font-size:16px}
+.calc-disc{font-size:13px;color:var(--muted);margin:0}
+.calc-link{display:inline-block;margin-top:24px;font-size:15px;color:var(--muted);border-bottom:1px dashed var(--line);padding-bottom:2px}
+.calc-link b{color:var(--gold)}
+.form-note{font-size:13px;color:var(--muted);margin:-8px 0 0;text-align:center}
+.field .opt{opacity:.7}
+@media (max-width:1599px){.nav a[href$="/blog/"]{display:none}}
+@media (max-width:900px){.calc-grid{grid-template-columns:minmax(0,1fr)}.calc-card,.calc-res{padding:24px}.cr-big b{font-size:30px}}
+@media (max-width:720px){.bgfx .o3{display:none}}
+/* works: 3 cards (2026-12-16) */.grid2.works3{grid-template-columns:repeat(3,minmax(0,1fr))}.works3 .work-body{flex-direction:column;align-items:flex-start;padding:26px 28px 30px;gap:14px}@media (max-width: 1100px){.grid2.works3{grid-template-columns:repeat(2,minmax(0,1fr))}.works3>.work:first-child{grid-column:1/-1}}@media (max-width: 720px){.grid2.works3{grid-template-columns:minmax(0,1fr)}.works3 .work-body{padding:24px}}

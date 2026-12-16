@@ -28,19 +28,14 @@
       });
     });
   }
-  // Forms are sent to Formspree (the site is hosted on GitHub Pages, which has no form handling).
-  var FORM_URL = window.GM_FORM_URL || 'https://formspree.io/f/xnpvdowb';
-  window.GM_FORM_URL = FORM_URL;
-  window.gmLead = function () { try { if (window.fbq) fbq('track', 'Lead'); } catch (x) {} };
-  Array.prototype.forEach.call(document.querySelectorAll('form[name="contact"]'), function (f) {
+  Array.prototype.forEach.call(document.querySelectorAll('form[data-netlify],form[data-demo]'), function (f) {
     var box = f.parentNode, done = box.querySelector('.done-wrap'), err = f.querySelector('.form-err');
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       if (err) err.hidden = true;
-      var fd = new FormData(f);
-      if (!fd.get('_subject')) fd.append('_subject', 'gamochndi.ge: ახალი შეტყობინება საიტიდან');
-      fetch(FORM_URL, { method: 'POST', headers: { 'Accept': 'application/json' }, body: fd })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); f.hidden = true; if (done) done.hidden = false; window.gmLead(); })
+      var body = new URLSearchParams(new FormData(f)).toString();
+      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); f.hidden = true; if (done) done.hidden = false; if (pxOn && f.hasAttribute('data-demo')) fbq('track', 'Lead'); })
         .catch(function () { if (err) err.hidden = false; });
     });
     if (done) {
@@ -82,9 +77,43 @@
     s.form.addEventListener('reset', function () { setTimeout(upd, 0); });
     upd();
   });
-  // Analytics: the Meta pixel ID. Nothing loads unless it is a numeric ID.
-  var PIXEL_ID = '1318699797338247';
-  var pxOn = /^\d+$/.test(PIXEL_ID);
+  // First visit on a Georgian page from a non-Georgian browser: offer this page's English version once. Never redirects.
+  var lc = 'x', bl = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+  var enLink = document.querySelector('a.seg[hreflang="en"]');
+  try { lc = localStorage.getItem('lang-choice'); } catch (e) {}
+  if (!en && enLink && lc === null && bl.indexOf('ka') !== 0 && !/^\/en(\/|$)/.test(location.pathname)) {
+    window.addEventListener('load', function () { setTimeout(function () {
+      var bar = document.createElement('div');
+      bar.className = 'langp'; bar.setAttribute('role', 'dialog'); bar.setAttribute('aria-labelledby', 'langp-t');
+      bar.innerHTML = '<p id="langp-t" lang="en">Continue in English?</p><div class="langp-b"><button type="button" class="langp-en" lang="en">English</button><button type="button" class="langp-ka">ქართული</button></div><button type="button" class="langp-x" aria-label="Close" lang="en">&times;</button>';
+      function pick(v) {
+        try { localStorage.setItem('lang-choice', v); } catch (e) {}
+        document.removeEventListener('keydown', esc); bar.remove();
+        if (v === 'en') location.href = enLink.getAttribute('href');
+      }
+      function esc(e) { if (e.key === 'Escape') pick('ka'); }
+      bar.querySelector('.langp-en').addEventListener('click', function () { pick('en'); });
+      bar.querySelector('.langp-ka').addEventListener('click', function () { pick('ka'); });
+      bar.querySelector('.langp-x').addEventListener('click', function () { pick('ka'); });
+      document.addEventListener('keydown', esc);
+      var mbar = document.querySelector('.mbar');
+      if (mbar && mbar.offsetHeight) bar.style.bottom = mbar.offsetHeight + 'px';
+      var cw = document.documentElement.clientWidth;
+      bar.style.left = cw / 2 + 'px'; bar.style.width = Math.min(560, cw - 16) + 'px';
+      var sk = b.querySelector('.skip');
+      b.insertBefore(bar, sk ? sk.nextSibling : b.firstChild);
+    }, 800); });
+  }
+  // Analytics: put the real IDs here. Nothing loads while they are the placeholders.
+  var GA_ID = 'G-XXXXXXX', PIXEL_ID = '1318699797338247';
+  var gaOn = /^G-[A-Z0-9]+$/.test(GA_ID) && GA_ID !== 'G-XXXXXXX', pxOn = /^\d+$/.test(PIXEL_ID);
+  if (gaOn) {
+    var gs = document.createElement('script'); gs.async = true;
+    gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID; document.head.appendChild(gs);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date()); gtag('config', GA_ID);
+  }
   if (pxOn) {
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', PIXEL_ID); fbq('track', 'PageView');
@@ -92,6 +121,7 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href*="wa.me/"]');
     if (!a) return;
+    if (gaOn) gtag('event', 'Contact', { method: 'WhatsApp', link_url: a.href.split('?')[0] });
     if (pxOn) fbq('track', 'Contact');
   });
 })();

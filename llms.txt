@@ -11,3 +11,67 @@ Full details in Georgian and English (all services, prices, process, FAQ, our wo
 Prices in this section are in Georgian lari (GEL, ₾), as shown on the Georgian pages. The English pages (/en/) show the same numbers in US dollars ($).
 
 - Website design, One-page: 300 ₾ one-time, no monthly fee. One-page information website, no booking.
+- Website design, Start: 300 ₾ one-time + 50 ₾/month. Same as Business: several pages, online booking, one-time SEO included.
+- Website design, Business: 600 ₾ one-time, no monthly fee. Several pages, online booking, one-time SEO included.
+- Website design, Premium: 999 ₾ one-time, no monthly fee. Many pages, animations, online booking, blog, 2 months of SEO included.
+- Instalments for Business and Premium: 100 ₾/month or 150 ₾/month for 7 months (700 / 1050 ₾ total), no interest, no bank. First payment on the order day, then the same date each month, in advance. Start is one payment only.
+- SEO: 600 ₾ one-time or 300 ₾/month. Only on websites Gamochndi built.
+- Facebook and Instagram ad management: 600 ₾/month (1 campaign, 1 platform, up to 5 client videos a month, weekly report). The ad budget is separate and paid to Meta directly.
+- Social media management, Standard: 1000 ₾/month (12 posts incl. 4 AI videos, captions, publishing, ad management).
+- Social media management, Premium: 1500 ₾/month (20 posts incl. 8 AI videos, Stories, ad management, monthly report).
+
+## Contact
+
+- Phone / WhatsApp: +995 593 519 476 (https://wa.me/995593519476)
+- Email: gamochndi@gmail.com
+- Instagram: https://www.instagram.com/gamochndi
+- Facebook: https://www.facebook.com/profile.php?id=61596670581713
+- TikTok: https://www.tiktok.com/@gamochndi5
+- Location: Tbilisi, Georgia (online only, no office)
+
+## Main pages (Georgian)
+
+- [Home](https://gamochndi.ge/): what Gamochndi does, all prices at a glance, FAQ
+- [ვებსაიტის დამზადება](https://gamochndi.ge/website/): website design in Tbilisi, 4 plans: 300, 300, 600 and 999 ₾
+- [SEO](https://gamochndi.ge/seo/): SEO in Tbilisi, 600 ₾ one-time or 300 ₾/month
+- [სოციალური მედია](https://gamochndi.ge/social-media/): social media management, 1000 and 1500 ₾/month
+- [რეკლამის მართვა](https://gamochndi.ge/ads/): Facebook and Instagram ad management, 600 ₾/month
+- [ფასები](https://gamochndi.ge/pricing/): every price and the payment terms
+- [საკომისიოს კალკულატორი](https://gamochndi.ge/calculator/): how much Booking.com, Airbnb, Fresha, Glovo or Wolt commission costs per month/year vs a one-time 600 ₾ website with booking; free demo request (demo site in 24 hours)
+- [ნამუშევრები](https://gamochndi.ge/works/): websites we built
+- [უფასო შემოწმება](https://gamochndi.ge/free-check/): free 13-question check of a business's online presence, score out of 100
+- [ჩვენ შესახებ](https://gamochndi.ge/about/): who we are and who we work with
+- [კონტაქტი](https://gamochndi.ge/contact/): phone, WhatsApp, email, contact form
+
+## Main pages (English)
+
+- [Home](https://gamochndi.ge/en/): overview, prices and FAQ
+- [Website design](https://gamochndi.ge/en/website/): website design in Tbilisi from $300
+- [SEO](https://gamochndi.ge/en/seo/): SEO in Tbilisi
+- [Social media management](https://gamochndi.ge/en/social-media/): posts, AI videos and ads
+- [Ad management](https://gamochndi.ge/en/ads/): Facebook and Instagram ads
+- [Pricing](https://gamochndi.ge/en/pricing/): all prices
+- [Commission calculator](https://gamochndi.ge/en/calculator/): platform commission vs a one-time website; free 24-hour demo request
+- [Our work](https://gamochndi.ge/en/works/): example websites
+- [Free check](https://gamochndi.ge/en/free-check/): free online check
+- [About](https://gamochndi.ge/en/about/): about Gamochndi
+- [Contact](https://gamochndi.ge/en/contact/): contact details
+
+## Websites by industry
+
+- [Salon website](https://gamochndi.ge/en/website/salon/): websites for beauty salons in Tbilisi
+- [Barbershop website](https://gamochndi.ge/en/website/barbershop/): websites for barbershops
+- [Cafe and restaurant website](https://gamochndi.ge/en/website/cafe/): websites for cafes and restaurants
+- [Clinic website](https://gamochndi.ge/en/website/clinic/): websites for clinics
+- [Shop website](https://gamochndi.ge/en/website/shop/): websites for shops
+
+## Blog
+
+- [How to get your business into ChatGPT and AI search](https://gamochndi.ge/en/blog/show-up-in-ai-search/): GEO explained simply
+- [How much a website costs](https://gamochndi.ge/en/blog/website-cost/): website prices for small businesses in Tbilisi
+- [How to show up on Google](https://gamochndi.ge/en/blog/show-up-on-google/): Google Business Profile, website, reviews, SEO
+- [Instagram or a website](https://gamochndi.ge/en/blog/instagram-or-website/): which one a business needs
+- [What is SEO](https://gamochndi.ge/en/blog/what-is-seo/): SEO in plain language
+- [Google Maps](https://gamochndi.ge/en/blog/google-maps/): how to get a business onto Google Maps
+- [What Facebook and Instagram ads cost](https://gamochndi.ge/en/blog/facebook-ads-cost/): ad budget vs management fee
+- Georgian versions of every article: same address without `/en` (e.g. https://gamochndi.ge/blog/website-cost/)
