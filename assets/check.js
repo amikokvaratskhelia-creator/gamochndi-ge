@@ -155,7 +155,9 @@ function gmQuizWa(D, L, biz, res){
     }); });
     var data = { 'form-name': 'leads', lang: L, person: state.f.person, business: state.f.business, type: state.f.type, email: state.f.email,
                  phone: state.f.phone, score: res.score + '/100', missing: res.fixes.join('; '), answers: flat.join('\n'), consent: 'yes ' + new Date().toISOString() };
-    try { fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString() }).catch(function () {}); } catch (e) {}
+    data._subject = 'gamochndi.ge: უფასო შემოწმება, ' + state.f.business;
+    /* forms go to Formspree: the site is on Cloudflare Pages, which has no form handling */
+    try { fetch((window.GM_FORM_URL || 'https://formspree.io/f/xnpvdowb'), { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) }).catch(function () {}); } catch (e) {}
   }
 
   function renderResult() {

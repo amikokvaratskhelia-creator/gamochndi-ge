@@ -28,13 +28,14 @@
       });
     });
   }
-  Array.prototype.forEach.call(document.querySelectorAll('form[data-netlify],form[data-demo]'), function (f) {
+  Array.prototype.forEach.call(document.querySelectorAll('form[data-netlify],form[data-demo],form[name="contact"]'), function (f) {
     var box = f.parentNode, done = box.querySelector('.done-wrap'), err = f.querySelector('.form-err');
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       if (err) err.hidden = true;
-      var body = new URLSearchParams(new FormData(f)).toString();
-      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
+      /* forms go to Formspree: the site is on Cloudflare Pages, which has no form handling */
+      var fd = new FormData(f); if (fd.get('bot-field')) { f.hidden = true; if (done) done.hidden = false; return; } fd.delete('bot-field'); if (!fd.get('_subject')) fd.append('_subject', 'gamochndi.ge: ' + (f.getAttribute('name') || 'form'));
+      fetch((window.GM_FORM_URL || 'https://formspree.io/f/xnpvdowb'), { method: 'POST', headers: { 'Accept': 'application/json' }, body: fd })
         .then(function (r) { if (!r.ok) throw new Error(r.status); f.hidden = true; if (done) done.hidden = false; if (pxOn && f.hasAttribute('data-demo')) fbq('track', 'Lead'); })
         .catch(function () { if (err) err.hidden = false; });
     });
