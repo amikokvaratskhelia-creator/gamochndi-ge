@@ -26,7 +26,7 @@
     for (var i = 0; i < quick.length; i++) quick[i].classList.toggle('on', +quick[i].getAttribute('data-pct') === p);
     f.querySelectorAll('.cx-range').forEach(function (r) { var s = r.getAttribute('data-sync'); if (s && document.activeElement !== r) r.value = $(s).value; fill(r); });
     var m = cnt * pr * p / 100, y = m * 12;
-    anim(y); oY2.textContent = fmt(y); oN.textContent = pname;
+    if (window.gmOdo) { gmOdo(oY, fmt(y)); if (oL) gmOdo(oL, fmt(y)); } else anim(y); oY2.textContent = fmt(y); oN.textContent = pname;
     var ord = /glovo|wolt/.test(plat.value);
     oF.innerHTML = cnt + (en ? ' × ' : (ord ? ' შეკვეთა × ' : ' ჯავშანი × ')) + fmt(pr) + ' × ' + p + '% = <b>' + fmt(m) + (en ? ' a month' : ' თვეში') + '</b>';
     var mx = Math.max(y, SITE) || 1; bY.style.width = (y / mx * 100) + '%'; bS.style.width = (SITE / mx * 100) + '%';

@@ -651,3 +651,46 @@ a.card.feat:hover .h3{color:var(--gold)}
 @media (max-width:900px){.calc-grid{grid-template-columns:minmax(0,1fr)}.calc-card,.calc-res{padding:24px}.cr-big b{font-size:30px}}
 @media (max-width:720px){.bgfx .o3{display:none}}
 /* works: 3 cards (2026-12-16) */.grid2.works3{grid-template-columns:repeat(3,minmax(0,1fr))}.works3 .work-body{flex-direction:column;align-items:flex-start;padding:26px 28px 30px;gap:14px}@media (max-width: 1100px){.grid2.works3{grid-template-columns:repeat(2,minmax(0,1fr))}.works3>.work:first-child{grid-column:1/-1}}@media (max-width: 720px){.grid2.works3{grid-template-columns:minmax(0,1fr)}.works3 .work-body{padding:24px}}
+/* motion fx (2026-12-18): odometer, check draw, works carousel, ink-wipe theme */
+.odo{display:inline-flex;align-items:flex-start;white-space:pre;font-variant-numeric:tabular-nums;vertical-align:top}
+.odo-v{display:inline-flex;align-items:flex-start}
+.odo-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.odo-c,.odo-t{display:inline-block;height:1.1em;line-height:1.1em}
+.odo-c{overflow:hidden;-webkit-mask-image:linear-gradient(transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 12%,#000 88%,transparent 100%)}
+.odo-s{display:block;transition:transform 1.15s cubic-bezier(.16,.9,.24,1);will-change:transform}
+.odo-s>span{display:block;height:1.1em;text-align:center}
+.count.odo{animation:none!important}
+.done-ico.ck{background:transparent;color:inherit;overflow:visible}
+.done-ico.ck svg{display:block;overflow:visible}
+.ck-ring{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transform:rotate(-90deg);transform-origin:32px 32px}
+.ck-fill{fill:var(--gold);transform:scale(0);transform-origin:32px 32px}
+.ck-mark{fill:none;stroke:var(--on-gold);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100}
+.done-ico.ck.go .ck-ring{animation:ckRing .6s cubic-bezier(.65,0,.35,1) forwards}
+.done-ico.ck.go .ck-fill{animation:ckFill .42s cubic-bezier(.3,1.5,.55,1) .5s forwards}
+.done-ico.ck.go .ck-mark{animation:ckMark .4s cubic-bezier(.65,0,.45,1) .78s forwards}
+.done-ico.ck.go{animation:ckPop .5s ease-out .5s}
+@keyframes ckRing{to{stroke-dashoffset:0}}
+@keyframes ckFill{to{transform:scale(1)}}
+@keyframes ckMark{to{stroke-dashoffset:0}}
+@keyframes ckPop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+.grid2.works3.wk-car{display:block;position:relative;height:560px;touch-action:pan-y;outline:none;--w:min(560px,46%);--step:64%;--sc:.8}
+.wk-car .wk-it{position:absolute;top:0;left:50%;width:var(--w);margin:0;transform:translateX(calc(-50% + var(--o) * var(--step) + var(--dx,0px))) scale(calc(1 - var(--a) * (1 - var(--sc))));transform-origin:50% 50%;filter:blur(calc(var(--a) * 3px));opacity:calc(1 - var(--a) * .42);transition:transform .7s cubic-bezier(.22,.8,.2,1),filter .7s,opacity .7s,border-color .35s;-webkit-user-select:none;user-select:none}
+.wk-car .wk-it{padding:0}
+.wk-car .wk-it.is-far{opacity:0;pointer-events:none}
+.wk-car .wk-it:not(.is-c){cursor:pointer}
+.wk-car .wk-it:not(.is-c) .shot-ph{transform:none}
+.wk-car .wk-it img{-webkit-user-drag:none;pointer-events:none}
+.wk-car.drag .wk-it{transition:none}
+.wk-car:focus-visible .wk-it.is-c{outline:2px solid var(--gold);outline-offset:4px}
+.wk-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:28px}
+.wk-dots{display:flex;gap:8px}
+.wk-dot{width:8px;height:8px;border-radius:99px;border:0;padding:0;background:var(--line);cursor:pointer;transition:width .35s cubic-bezier(.22,.8,.2,1),background .35s}
+.wk-dot.on{width:26px;background:var(--gold)}
+.wk-btn{cursor:pointer}
+@media (max-width:900px){.grid2.works3.wk-car{--w:min(480px,74%);--step:60%;--sc:.84}}
+@media (max-width:560px){.grid2.works3.wk-car{--w:80%;--step:62%;--sc:.86;margin-left:-16px;margin-right:-16px;overflow:hidden;overflow:clip;padding:0}}
+html.vt-ink *,html.vt-ink *::before,html.vt-ink *::after{transition:none!important}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}
+::view-transition-new(root){z-index:2}
+@media (prefers-reduced-motion: reduce){.odo-s{transition:none!important}.done-ico.ck .ck-ring,.done-ico.ck .ck-fill,.done-ico.ck .ck-mark{animation:none!important;stroke-dashoffset:0;transform:none}.done-ico.ck .ck-ring{transform:rotate(-90deg)}.done-ico.ck.go{animation:none}.wk-car .wk-it{transition:none}}
