@@ -35,18 +35,18 @@
   }
   // after 1 January: swap old amounts for new ones in the page text, now and in anything added later (chat, free check)
   document.documentElement.classList.add('prices-2027');
-  var reKa = /(^|[^\d])(\d{2,4})(\s?₾)/g, reEn = /\$(\d{2,4})(?!\d)/g;
+  var reList = /\b(300|600|999)\b(?=(?:,\s?\d{3,4})*,?\s(?:ან|და)\s\d{3,4}\s?₾)/g, reKa = /(^|[^\d])(\d{2,4})(\s?₾)/g, reEn = /\$(\d{2,4})(?!\d)/g;
   function fix(node) {
     if (node.nodeType === 3) {
       var p = node.parentNode; if (!p || skip(p)) return;
-      var t = node.nodeValue, n = t.replace(reKa, function (a, pre, num, cur) { return pre + (MAP[num] || num) + cur; })
+      var t = node.nodeValue, n = t.replace(reList, function (num) { return MAP[num] || num; }).replace(reKa, function (a, pre, num, cur) { return pre + (MAP[num] || num) + cur; })
         .replace(reEn, function (a, num) { return '$' + (MAP[num] || num); });
       if (n !== t) node.nodeValue = n;
       return;
     }
     if (node.nodeType !== 1 || skip(node)) return;
     if (node.hasAttribute && node.hasAttribute('data-ny-only')) { node.remove(); return; }
-    for (var c = node.firstChild; c; c = c.nextSibling) fix(c);
+    for (var c = node.firstChild, nx; c; c = nx) { nx = c.nextSibling; fix(c); }
   }
   function run() { fix(document.body); }
   run();
