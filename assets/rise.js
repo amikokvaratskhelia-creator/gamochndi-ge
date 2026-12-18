@@ -28,7 +28,6 @@
       if (on !== o.on) { o.on = on; o.el.classList.toggle('on', on); }
     }
     // prices on the little site roll in once it appears
-    if (!rolled && q >= .7 && odo) { rolled = true; Array.prototype.forEach.call(prices, function (p) { odo(p, p.textContent); }); }
     // the booking counter ticks up as you keep scrolling
     if (cn && odo) {
       var n = 3 + Math.round(cl((q - .86) / .13) * 21);

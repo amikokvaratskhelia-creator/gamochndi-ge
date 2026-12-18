@@ -675,7 +675,7 @@ a.card.feat:hover .h3{color:var(--gold)}
 @keyframes ckPop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
 .grid2.works3.wk-car{display:block;position:relative;height:560px;touch-action:pan-y;outline:none;--w:min(560px,46%);--step:64%;--sc:.8}
 .wk-car .wk-it{position:absolute;top:0;left:50%;width:var(--w);margin:0;transform:translateX(calc(-50% + var(--o) * var(--step) + var(--dx,0px))) scale(calc(1 - var(--a) * (1 - var(--sc))));transform-origin:50% 50%;filter:blur(calc(var(--a) * 3px));opacity:calc(1 - var(--a) * .42);transition:transform .7s cubic-bezier(.22,.8,.2,1),filter .7s,opacity .7s,border-color .35s;-webkit-user-select:none;user-select:none}
-.wk-car .wk-it{padding:0}
+.wk-car .wk-it{padding:0;transition:border-color .35s;will-change:transform,opacity}
 .wk-car .wk-it.is-far{opacity:0;pointer-events:none}
 .wk-car .wk-it:not(.is-c){cursor:pointer}
 .wk-car .wk-it:not(.is-c) .shot-ph{transform:none}

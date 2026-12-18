@@ -45,7 +45,7 @@
   /* time left on the holiday prices */
   var cd = document.createElement('span'); cd.className = 'ny-cd'; bar.insertBefore(cd, bar.querySelector('a'));
   function left() { var ms = Math.max(0, END - Date.now()), d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5);
-    var txt = en ? (d ? d + (d === 1 ? ' day ' : ' days ') : '') + h + ' h left' : 'დარჩა ' + (d ? d + ' დღე ' : '') + h + ' სთ'; if (window.gmOdo) gmOdo(cd, txt); else cd.textContent = txt; }
+    var txt = en ? (d ? d + (d === 1 ? ' day ' : ' days ') : '') + h + ' h left' : 'დარჩა ' + (d ? d + ' დღე ' : '') + h + ' სთ'; cd.textContent = txt; }
   left(); setInterval(left, 60000);
 
   /* light snow on a canvas, paused when the tab is hidden */

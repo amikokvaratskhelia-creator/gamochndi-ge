@@ -84,20 +84,6 @@
   }
   window.gmOdo = gmOdo;
   Array.prototype.forEach.call(document.querySelectorAll('.stat-n .count'), function (el) { gmOdo(el, el.textContent.trim()); });
-  /* prices and countdowns roll too: wrap the leading number text of each price so the struck-through New Year price next to it stays */
-  Array.prototype.forEach.call(document.querySelectorAll('.svc2-p,.ptag-n,.plan-price,.prow-price,.price,.pricebox .big,.duo b'), function (el) {
-    if (el.closest('[data-noprice],.rs-scr,form,.odo')) return;
-    var n = el.firstChild;
-    while (n && n.nodeType === 3 && !/\d/.test(n.nodeValue)) n = n.nextSibling;
-    if (!n || n.nodeType !== 3) return;
-    var m = n.nodeValue.match(/^(\s*)([\s\S]*?)(\s*)$/), sp = document.createElement('span');
-    el.replaceChild(sp, n);
-    if (m[1]) el.insertBefore(document.createTextNode(m[1]), sp);
-    if (m[3]) el.insertBefore(document.createTextNode(m[3]), sp.nextSibling);
-    gmOdo(sp, m[2]);
-  });
-  Array.prototype.forEach.call(document.querySelectorAll('[data-countdown],.ny-cd'), function (el) { var t = el.textContent.trim(); if (t) gmOdo(el, t); });
-
   /* check mark: a ring closes, fills, then the tick draws itself */
   function gmCheck(box) {
     var ico = box && box.querySelector('.done-ico'); if (!ico) return;
@@ -129,48 +115,93 @@
     nav.innerHTML = '<button type="button" class="iconbtn wk-btn" data-d="-1" aria-label="' + (EN ? 'Previous' : 'წინა') + '">' + arrow(-1) + '</button><div class="wk-dots">' + dots + '</div><button type="button" class="iconbtn wk-btn" data-d="1" aria-label="' + (EN ? 'Next' : 'შემდეგი') + '">' + arrow(1) + '</button>';
     g.parentNode.insertBefore(nav, g.nextSibling);
     var dotEls = nav.querySelectorAll('.wk-dot');
-    function off(i) { var o = ((i - cur) % n + n) % n; return o > half ? o - n : o; }
-    function lay() {
-      items.forEach(function (it, i) {
-        var o = off(i), a = Math.abs(o);
-        it.style.setProperty('--o', o); it.style.setProperty('--a', a);
-        it.classList.toggle('is-c', o === 0); it.classList.toggle('is-far', a > 1);
-        it.style.zIndex = String(10 - a);
-        if (o === 0) { it.removeAttribute('tabindex'); it.removeAttribute('aria-hidden'); }
-        else { it.tabIndex = -1; it.setAttribute('aria-hidden', 'true'); }
-      });
-      for (var j = 0; j < dotEls.length; j++) { dotEls[j].classList.toggle('on', j === cur); dotEls[j].setAttribute('aria-current', j === cur ? 'true' : 'false'); }
+    /* everything glides: the cards drift a little as the page scrolls past, follow the finger when swiped,
+       and every change eases toward its target frame by frame, so nothing ever jumps from one card to the next */
+    var base = 0, pos = 0, sp = 0, dragOff = 0, raf = 0, shown = -1;
+    var softBlur = matchMedia('(min-width: 901px)').matches;
+    function wrap(o) { o = ((o % n) + n) % n; return o >= n / 2 ? o - n : o; }
+    function cl(x, lo, hi) { return x < lo ? lo : x > hi ? hi : x; }
+    function scrollPos() {
+      if (RM) return 0;
+      var r = g.getBoundingClientRect(), H = innerHeight;
+      // -1 .. 1 while the cards cross the screen from bottom to top
+      var p = cl((H - r.top) / (H + r.height), 0, 1) * 2 - 1;
+      return p * 0.9;
     }
+    function paint() {
+      var cw = items[0].offsetWidth || 1, step = parseFloat(getComputedStyle(g).getPropertyValue('--step')) / 100 || .62;
+      var sc = parseFloat(getComputedStyle(g).getPropertyValue('--sc')) || .82;
+      items.forEach(function (it, i) {
+        var o = wrap(i - pos), a = Math.abs(o);
+        var op = a <= 1 ? 1 - a * .42 : Math.max(0, .58 * (1.45 - a) / .45);
+        it.style.transform = 'translateX(calc(-50% + ' + (o * step * cw).toFixed(1) + 'px)) scale(' + (1 - Math.min(a, 1.4) * (1 - sc)).toFixed(4) + ')';
+        it.style.opacity = op.toFixed(3);
+        it.style.filter = softBlur && a > .02 ? 'blur(' + (Math.min(a, 1.4) * 3).toFixed(2) + 'px)' : '';
+        it.style.zIndex = String(10 - Math.round(a * 2));
+        it.classList.toggle('is-far', a > 1.25);
+      });
+      var c = ((Math.round(pos) % n) + n) % n;
+      if (c !== shown) {
+        shown = c;
+        items.forEach(function (it, i) {
+          it.classList.toggle('is-c', i === c);
+          if (i === c) { it.removeAttribute('tabindex'); it.removeAttribute('aria-hidden'); } else { it.tabIndex = -1; it.setAttribute('aria-hidden', 'true'); }
+        });
+        for (var j = 0; j < dotEls.length; j++) { dotEls[j].classList.toggle('on', j === c); dotEls[j].setAttribute('aria-current', j === c ? 'true' : 'false'); }
+      }
+    }
+    function tick() {
+      raf = 0;
+      var target = base + sp + dragOff;
+      pos += (target - pos) * (RM ? 1 : drag ? .5 : .085);
+      if (Math.abs(target - pos) < .0008) pos = target;
+      paint();
+      if (pos !== target) raf = requestAnimationFrame(tick);
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(tick); }
+    function onScroll() { var v = scrollPos(); if (Math.abs(v - sp) > .0005) { sp = v; kick(); } }
     function fit() { var h = 0; items.forEach(function (it) { h = Math.max(h, it.offsetHeight); }); if (h) g.style.height = h + 'px'; }
-    function go(i) { cur = ((i % n) + n) % n; lay(); }
+    // buttons, dots and side cards bring that card to the centre, from wherever the drift has left things
+    function go(i) { base = Math.round(base + sp + (i - Math.round(pos))) - sp; base = Math.round(base * 1000) / 1000; kick(); }
+    function step1(d) { base = Math.round(base + sp + d) - sp; kick(); }
     nav.addEventListener('click', function (e) {
-      var bt = e.target.closest('.wk-btn'); if (bt) { go(cur + +bt.getAttribute('data-d')); return; }
-      var d = e.target.closest('.wk-dot'); if (d) go(Array.prototype.indexOf.call(dotEls, d));
+      var bt = e.target.closest('.wk-btn'); if (bt) { step1(+bt.getAttribute('data-d')); return; }
+      var d = e.target.closest('.wk-dot'); if (d) { var k = Array.prototype.indexOf.call(dotEls, d); step1(wrap(k - pos)); }
     });
-    g.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { go(cur + 1); e.preventDefault(); } else if (e.key === 'ArrowLeft') { go(cur - 1); e.preventDefault(); } });
+    g.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { step1(1); e.preventDefault(); } else if (e.key === 'ArrowLeft') { step1(-1); e.preventDefault(); } });
     var sx = null, sy = 0, dx = 0, drag = false, moved = false;
     g.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse' && e.button !== 0) return; sx = e.clientX; sy = e.clientY; dx = 0; drag = false; moved = false; });
     g.addEventListener('pointermove', function (e) {
       if (sx === null) return; dx = e.clientX - sx;
       if (!drag && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - sy)) { drag = true; g.classList.add('drag'); }
-      if (drag) { moved = true; g.style.setProperty('--dx', Math.max(-160, Math.min(160, dx)) + 'px'); }
+      if (drag) {
+        moved = true;
+        var step = parseFloat(getComputedStyle(g).getPropertyValue('--step')) / 100 || .62;
+        dragOff = -dx / ((items[0].offsetWidth || 300) * step); kick();
+      }
     });
     function end() {
       if (sx === null) return;
-      if (drag && Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1));
-      sx = null; drag = false; g.classList.remove('drag'); g.style.setProperty('--dx', '0px');
+      if (drag) {
+        // let go: settle softly on the nearest card, a flick moves at least one
+        var t = base + sp + dragOff, r = Math.round(t);
+        if (Math.abs(dx) > 40 && r === Math.round(base + sp)) r += dx < 0 ? 1 : -1;
+        base = r - sp; dragOff = 0; kick();
+      }
+      sx = null; drag = false; g.classList.remove('drag');
     }
     g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end); g.addEventListener('pointerleave', end);
     g.addEventListener('dragstart', function (e) { e.preventDefault(); });
     items.forEach(function (it, i) {
       it.addEventListener('click', function (e) {
         if (moved) { e.preventDefault(); moved = false; return; }
-        if (off(i) !== 0) { e.preventDefault(); go(i); }
+        var o = wrap(i - pos); if (Math.abs(o) > .5) { e.preventDefault(); step1(Math.round(o)); }
       });
       var im = it.querySelector('img'); if (im && !im.complete) im.addEventListener('load', fit);
     });
-    lay(); fit();
-    window.addEventListener('resize', fit);
+    sp = scrollPos(); base = 0; pos = sp; paint(); fit();
+    addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', function () { fit(); kick(); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   });
   var mb = document.getElementById('menuBtn'), mm = document.getElementById('mmenu');
