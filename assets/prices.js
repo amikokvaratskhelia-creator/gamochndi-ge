@@ -26,7 +26,7 @@
       var tick = function () {
         var ms = Math.max(0, END - Date.now()), d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
         var t = en ? (d ? d + (d === 1 ? ' day ' : ' days ') : '') + h + ' h ' + m + ' min left' : 'დარჩა ' + (d ? d + ' დღე ' : '') + h + ' სთ ' + m + ' წთ';
-        Array.prototype.forEach.call(cds, function (c) { c.textContent = t; });
+        Array.prototype.forEach.call(cds, function (c) { if (window.gmOdo && c._odo) gmOdo(c, t); else c.textContent = t; });
         if (ms <= 0) location.reload();
       };
       tick(); setInterval(tick, 30000);

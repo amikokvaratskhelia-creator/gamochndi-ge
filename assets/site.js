@@ -1,44 +1,7 @@
 (function () {
   var b = document.body;
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* liquid theme switch: a few drops land first, then the new colour pours out of the button and floods the page.
-     Every frame is one clip path made of wobbly blobs; the same number of points in every frame. */
-  function liquidFrames(x, y, R) {
-    var W = innerWidth, H = innerHeight, N = 64, P = 30, out = [], blobs = [], seed = 7;
-    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-    function ease(k) { return k <= 0 ? 0 : k >= 1 ? 1 : 1 - Math.pow(1 - k, 3); }
-    // the drops: fall in sequence near the button, then across the page
-    var nd = W < 700 ? 5 : 7;
-    for (var i = 0; i < nd; i++) {
-      var dx = x - (0.15 + rnd() * 0.75) * W * (i < 2 ? 0.35 : 1), dy = y + (0.12 + rnd() * 0.8) * H * (i < 2 ? 0.4 : 1);
-      blobs.push({ x: Math.max(20, Math.min(W - 20, dx)), y: Math.max(20, Math.min(H - 20, dy)), t0: 0.04 + i * 0.05, t1: 0.42 + i * 0.05, r0: 26 + rnd() * 40, r1: 0, ph: rnd() * 6.3, drop: true });
-    }
-    // the flood from the button
-    blobs.push({ x: x, y: y, t0: 0.18, t1: 1, r0: R * 1.25, ph: 1.3, drop: false });
-    for (var f = 0; f <= N; f++) {
-      var k = f / N, d = '';
-      for (var b = 0; b < blobs.length; b++) {
-        var o = blobs[b], r;
-        if (o.drop) {
-          // a drop splashes in fast, then keeps spreading slowly until the flood swallows it
-          var a = (k - o.t0) / 0.12, sp = (k - o.t0) / 0.9;
-          r = k < o.t0 ? 0 : o.r0 * ease(a) + (o.r0 * 3.2) * ease(sp) * ease(sp);
-        } else {
-          var q = (k - o.t0) / (o.t1 - o.t0);
-          r = k < o.t0 ? 0 : o.r0 * (q < 0.5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2);
-        }
-        for (var j = 0; j < P; j++) {
-          var th = j / P * Math.PI * 2;
-          var w = 1 + 0.09 * Math.sin(3 * th + o.ph + k * 7) + 0.05 * Math.sin(5 * th - o.ph * 2 - k * 5) + 0.03 * Math.sin(9 * th + k * 11);
-          var rr = Math.max(0, r * w), px = (o.x + Math.cos(th) * rr).toFixed(1), py = (o.y + Math.sin(th) * rr * (o.drop ? 1.08 : 1)).toFixed(1);
-          d += (j ? 'L' : 'M') + px + ' ' + py;
-        }
-        d += 'Z';
-      }
-      out.push('path("' + d + '")');
-    }
-    return out;
-  }
+  var liquidFrames = window.gmLiquid;
   var tb = document.getElementById('themeBtn');
   if (tb) tb.addEventListener('click', function () {
     var light = b.classList.contains('light'), de = document.documentElement;
@@ -47,7 +10,7 @@
       b.classList.toggle('dark', light);
       try { localStorage.setItem('gm-theme', light ? 'dark' : 'light'); } catch (e) {}
     }
-    if (RM || !document.startViewTransition) { swap(); return; }
+    if (RM || !document.startViewTransition || !liquidFrames) { swap(); return; }
     // ink wipe: the new theme spreads out from the button as a growing circle
     var r = tb.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
     var R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
@@ -121,6 +84,19 @@
   }
   window.gmOdo = gmOdo;
   Array.prototype.forEach.call(document.querySelectorAll('.stat-n .count'), function (el) { gmOdo(el, el.textContent.trim()); });
+  /* prices and countdowns roll too: wrap the leading number text of each price so the struck-through New Year price next to it stays */
+  Array.prototype.forEach.call(document.querySelectorAll('.svc2-p,.ptag-n,.plan-price,.prow-price,.price,.pricebox .big,.duo b'), function (el) {
+    if (el.closest('[data-noprice],.rs-scr,form,.odo')) return;
+    var n = el.firstChild;
+    while (n && n.nodeType === 3 && !/\d/.test(n.nodeValue)) n = n.nextSibling;
+    if (!n || n.nodeType !== 3) return;
+    var m = n.nodeValue.match(/^(\s*)([\s\S]*?)(\s*)$/), sp = document.createElement('span');
+    el.replaceChild(sp, n);
+    if (m[1]) el.insertBefore(document.createTextNode(m[1]), sp);
+    if (m[3]) el.insertBefore(document.createTextNode(m[3]), sp.nextSibling);
+    gmOdo(sp, m[2]);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-countdown],.ny-cd'), function (el) { var t = el.textContent.trim(); if (t) gmOdo(el, t); });
 
   /* check mark: a ring closes, fills, then the tick draws itself */
   function gmCheck(box) {

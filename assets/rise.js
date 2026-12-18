@@ -1,25 +1,39 @@
-/* "We build your site" scene: as you scroll, a laptop rises, its lid opens and a site assembles on the screen,
-   block by block, until the real client site appears. Transforms and opacity only, one rAF per scroll. */
+/* "How your site comes to life": a laptop flies in from the side as the section scrolls into view, opens,
+   and its screen tells the story with the scroll: a chat with us, the layout assembling, the finished site,
+   then a booking coming in. One rAF per scroll; elements carry data-at / data-off thresholds (0..1 of the pinned part). */
 (function () {
   var sec = document.getElementById('build'); if (!sec) return;
   var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (RM) { sec.classList.add('rise-done'); return; }
+  var items = Array.prototype.slice.call(sec.querySelectorAll('[data-at],[data-off]')).map(function (el) {
+    return { el: el, at: el.hasAttribute('data-at') ? +el.getAttribute('data-at') : -1, off: el.hasAttribute('data-off') ? +el.getAttribute('data-off') : 2, on: null };
+  });
+  var stage = sec.querySelector('.rise-stage') || sec, prices = sec.querySelectorAll('.ms-p,.ms-rn'), cn = sec.querySelector('.rs-cn'), lastN = -1;
+  function showAll() { items.forEach(function (o) { o.el.classList.toggle('on', o.off > 1); }); }
+  if (RM) { sec.classList.add('rise-done'); showAll(); return; }
   sec.classList.add('rise-on');
-  var steps = sec.querySelectorAll('.rise-steps li'), raf = 0;
   function cl(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function ease(x) { return 1 - Math.pow(1 - x, 3); }
+  var raf = 0, rolled = false;
   function upd() {
-    raf = 0;
+    raf = 0; var odo = window.gmOdo;
     var r = sec.getBoundingClientRect(), H = innerHeight, span = r.height - H;
-    var p = span > 0 ? cl(-r.top / span) : 1;
-    // 0 .. .3 rise, .2 .. .45 lid opens, .45 .. .85 site builds, .85 .. 1 real site
-    var st = sec.style;
-    st.setProperty('--lift', ease(cl(p / .3)).toFixed(3));
-    st.setProperty('--lid', ease(cl((p - .18) / .27)).toFixed(3));
-    var b = cl((p - .42) / .4);
-    st.setProperty('--b', b.toFixed(3));
-    st.setProperty('--real', ease(cl((p - .84) / .12)).toFixed(3));
-    for (var i = 0; i < steps.length; i++) steps[i].classList.toggle('on', b > i / steps.length + .02 || p > .9);
+    // a: the approach, while the section climbs from the bottom of the screen to the top
+    var sr = stage.getBoundingClientRect(), a = cl((H - sr.top) / (H * .5));
+    var q = span > 0 ? cl(-r.top / span) : 1;
+    var st = sec.style, f = ease(a);
+    st.setProperty('--fly', f.toFixed(3));
+    st.setProperty('--lid', (.35 + .65 * ease(cl((a - .3) / .7 + q * 4))).toFixed(3));
+    for (var i = 0; i < items.length; i++) {
+      var o = items[i], on = q < o.off && (o.at < 0 || (q >= o.at && (o.at > 0 || a > .98)));
+      if (on !== o.on) { o.on = on; o.el.classList.toggle('on', on); }
+    }
+    // prices on the little site roll in once it appears
+    if (!rolled && q >= .7 && odo) { rolled = true; Array.prototype.forEach.call(prices, function (p) { odo(p, p.textContent); }); }
+    // the booking counter ticks up as you keep scrolling
+    if (cn && odo) {
+      var n = 3 + Math.round(cl((q - .86) / .13) * 21);
+      if (n !== lastN) { lastN = n; odo(cn, String(n)); }
+    }
   }
   function q() { if (!raf) raf = requestAnimationFrame(upd); }
   addEventListener('scroll', q, { passive: true }); addEventListener('resize', q); upd();
