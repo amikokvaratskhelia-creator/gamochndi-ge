@@ -964,16 +964,35 @@ html.vt-ink *,html.vt-ink *::before,html.vt-ink *::after{transition:none!importa
 .hx-facts li{display:block}
 
 /* ===== round 2 (Dec 18 evening): light, readable prices, rising laptop ===== */
-/* room light: a yellow lamp low in the left corner, pink light from the top right */
-.gm::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:
-  radial-gradient(60vmax 48vmax at -6% 108%,rgba(255,206,0,.42),rgba(255,206,0,.15) 38%,transparent 66%),
-  radial-gradient(56vmax 42vmax at 106% -8%,rgba(255,88,170,.32),rgba(255,88,170,.10) 42%,transparent 68%)}
-.gm.dark::before{background:
-  radial-gradient(60vmax 48vmax at -6% 108%,rgba(255,206,0,.20),rgba(255,206,0,.06) 40%,transparent 66%),
-  radial-gradient(56vmax 42vmax at 106% -8%,rgba(255,88,170,.18),rgba(255,88,170,.05) 42%,transparent 68%)}
+/* room light, like LED lamps in a white room: a warm yellow lamp standing in the bottom-left corner,
+   pink light washing down from the top right. Two fixed layers that only fade (cheap on phones). */
+.gm::before,.gm::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;will-change:opacity}
+.gm::before{background:
+  radial-gradient(22vmax 30vmax at 0% 100%,rgba(255,196,0,.62),rgba(255,196,0,0) 70%),
+  radial-gradient(48vmax 60vmax at 2% 104%,rgba(255,206,40,.42),rgba(255,206,40,.14) 45%,rgba(255,206,40,0) 72%),
+  radial-gradient(70vmax 34vmax at 0% 100%,rgba(255,170,0,.16),rgba(255,170,0,0) 70%);
+  animation:gmLampA 9s ease-in-out infinite alternate}
+.gm::after{background:
+  radial-gradient(34vmax 22vmax at 100% 0%,rgba(255,64,160,.48),rgba(255,64,160,0) 70%),
+  radial-gradient(70vmax 46vmax at 92% -6%,rgba(255,92,178,.30),rgba(255,92,178,.10) 46%,rgba(255,92,178,0) 74%),
+  radial-gradient(40vmax 30vmax at 55% -12%,rgba(190,110,255,.14),rgba(190,110,255,0) 70%);
+  animation:gmLampB 11s ease-in-out infinite alternate}
+@media (max-width:720px){
+ .gm::before{background:
+  radial-gradient(34vmax 40vmax at 0% 90%,rgba(255,196,0,.6),rgba(255,196,0,0) 70%),
+  radial-gradient(60vmax 70vmax at 0% 96%,rgba(255,206,40,.4),rgba(255,206,40,.12) 45%,rgba(255,206,40,0) 72%)}
+ .gm::after{background:
+  radial-gradient(40vmax 30vmax at 100% 10%,rgba(255,64,160,.46),rgba(255,64,160,0) 70%),
+  radial-gradient(70vmax 50vmax at 96% 4%,rgba(255,92,178,.26),rgba(255,92,178,.08) 46%,rgba(255,92,178,0) 74%)}
+}
+@keyframes gmLampA{from{opacity:.82}to{opacity:1}}
+@keyframes gmLampB{from{opacity:1}to{opacity:.78}}
+.gm.dark::before{opacity:.55;animation:none}
+.gm.dark::after{opacity:.5;animation:none}
+@media (prefers-reduced-motion: reduce){.gm::before,.gm::after{animation:none}}
 .gm>main,.gm>footer,.gm>header{position:relative;z-index:1}
 .gm>header.hdr{position:sticky;z-index:20}
-.gm,.gm.light{--alt:rgba(242,243,245,.62)}
+.gm,.gm.light{--alt:rgba(242,243,245,.5)}
 .gm.dark{--alt:rgba(28,31,37,.6)}
 .hdr{background:rgba(255,255,255,.78)}
 .dark .hdr{background:rgba(17,19,23,.78)}
