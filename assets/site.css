@@ -968,22 +968,22 @@ html.vt-ink *,html.vt-ink *::before,html.vt-ink *::after{transition:none!importa
    pink light washing down from the top right. Two fixed layers that only fade (cheap on phones). */
 .gm::before,.gm::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;will-change:opacity}
 .gm::before{background:
-  radial-gradient(22vmax 30vmax at 0% 100%,rgba(255,196,0,.62),rgba(255,196,0,0) 70%),
-  radial-gradient(48vmax 60vmax at 2% 104%,rgba(255,206,40,.42),rgba(255,206,40,.14) 45%,rgba(255,206,40,0) 72%),
-  radial-gradient(70vmax 34vmax at 0% 100%,rgba(255,170,0,.16),rgba(255,170,0,0) 70%);
+  radial-gradient(25vmax 34vmax at 0% 100%,rgba(255,196,0,.84),rgba(255,196,0,0) 70%),
+  radial-gradient(55vmax 69vmax at 2% 104%,rgba(255,206,40,.57),rgba(255,206,40,.19) 45%,rgba(255,206,40,0) 72%),
+  radial-gradient(80vmax 39vmax at 0% 100%,rgba(255,170,0,.22),rgba(255,170,0,0) 70%);
   animation:gmLampA 9s ease-in-out infinite alternate}
 .gm::after{background:
-  radial-gradient(34vmax 22vmax at 100% 0%,rgba(255,64,160,.48),rgba(255,64,160,0) 70%),
-  radial-gradient(70vmax 46vmax at 92% -6%,rgba(255,92,178,.30),rgba(255,92,178,.10) 46%,rgba(255,92,178,0) 74%),
-  radial-gradient(40vmax 30vmax at 55% -12%,rgba(190,110,255,.14),rgba(190,110,255,0) 70%);
+  radial-gradient(39vmax 25vmax at 100% 0%,rgba(255,64,160,.65),rgba(255,64,160,0) 70%),
+  radial-gradient(80vmax 53vmax at 92% -6%,rgba(255,92,178,.41),rgba(255,92,178,.14) 46%,rgba(255,92,178,0) 74%),
+  radial-gradient(46vmax 34vmax at 55% -12%,rgba(190,110,255,.19),rgba(190,110,255,0) 70%);
   animation:gmLampB 11s ease-in-out infinite alternate}
 @media (max-width:720px){
  .gm::before{background:
-  radial-gradient(34vmax 40vmax at 0% 90%,rgba(255,196,0,.6),rgba(255,196,0,0) 70%),
-  radial-gradient(60vmax 70vmax at 0% 96%,rgba(255,206,40,.4),rgba(255,206,40,.12) 45%,rgba(255,206,40,0) 72%)}
+  radial-gradient(39vmax 46vmax at 0% 90%,rgba(255,196,0,.81),rgba(255,196,0,0) 70%),
+  radial-gradient(69vmax 80vmax at 0% 96%,rgba(255,206,40,.54),rgba(255,206,40,.16) 45%,rgba(255,206,40,0) 72%)}
  .gm::after{background:
-  radial-gradient(40vmax 30vmax at 100% 10%,rgba(255,64,160,.46),rgba(255,64,160,0) 70%),
-  radial-gradient(70vmax 50vmax at 96% 4%,rgba(255,92,178,.26),rgba(255,92,178,.08) 46%,rgba(255,92,178,0) 74%)}
+  radial-gradient(46vmax 34vmax at 100% 10%,rgba(255,64,160,.62),rgba(255,64,160,0) 70%),
+  radial-gradient(80vmax 57vmax at 96% 4%,rgba(255,92,178,.35),rgba(255,92,178,.11) 46%,rgba(255,92,178,0) 74%)}
 }
 @keyframes gmLampA{from{opacity:.82}to{opacity:1}}
 @keyframes gmLampB{from{opacity:1}to{opacity:.78}}
