@@ -1,6 +1,44 @@
 (function () {
   var b = document.body;
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* liquid theme switch: a few drops land first, then the new colour pours out of the button and floods the page.
+     Every frame is one clip path made of wobbly blobs; the same number of points in every frame. */
+  function liquidFrames(x, y, R) {
+    var W = innerWidth, H = innerHeight, N = 64, P = 30, out = [], blobs = [], seed = 7;
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    function ease(k) { return k <= 0 ? 0 : k >= 1 ? 1 : 1 - Math.pow(1 - k, 3); }
+    // the drops: fall in sequence near the button, then across the page
+    var nd = W < 700 ? 5 : 7;
+    for (var i = 0; i < nd; i++) {
+      var dx = x - (0.15 + rnd() * 0.75) * W * (i < 2 ? 0.35 : 1), dy = y + (0.12 + rnd() * 0.8) * H * (i < 2 ? 0.4 : 1);
+      blobs.push({ x: Math.max(20, Math.min(W - 20, dx)), y: Math.max(20, Math.min(H - 20, dy)), t0: 0.04 + i * 0.05, t1: 0.42 + i * 0.05, r0: 26 + rnd() * 40, r1: 0, ph: rnd() * 6.3, drop: true });
+    }
+    // the flood from the button
+    blobs.push({ x: x, y: y, t0: 0.18, t1: 1, r0: R * 1.25, ph: 1.3, drop: false });
+    for (var f = 0; f <= N; f++) {
+      var k = f / N, d = '';
+      for (var b = 0; b < blobs.length; b++) {
+        var o = blobs[b], r;
+        if (o.drop) {
+          // a drop splashes in fast, then keeps spreading slowly until the flood swallows it
+          var a = (k - o.t0) / 0.12, sp = (k - o.t0) / 0.9;
+          r = k < o.t0 ? 0 : o.r0 * ease(a) + (o.r0 * 3.2) * ease(sp) * ease(sp);
+        } else {
+          var q = (k - o.t0) / (o.t1 - o.t0);
+          r = k < o.t0 ? 0 : o.r0 * (q < 0.5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2);
+        }
+        for (var j = 0; j < P; j++) {
+          var th = j / P * Math.PI * 2;
+          var w = 1 + 0.09 * Math.sin(3 * th + o.ph + k * 7) + 0.05 * Math.sin(5 * th - o.ph * 2 - k * 5) + 0.03 * Math.sin(9 * th + k * 11);
+          var rr = Math.max(0, r * w), px = (o.x + Math.cos(th) * rr).toFixed(1), py = (o.y + Math.sin(th) * rr * (o.drop ? 1.08 : 1)).toFixed(1);
+          d += (j ? 'L' : 'M') + px + ' ' + py;
+        }
+        d += 'Z';
+      }
+      out.push('path("' + d + '")');
+    }
+    return out;
+  }
   var tb = document.getElementById('themeBtn');
   if (tb) tb.addEventListener('click', function () {
     var light = b.classList.contains('light'), de = document.documentElement;
@@ -17,8 +55,7 @@
     var t;
     try { t = document.startViewTransition(swap); } catch (e) { de.classList.remove('vt-ink'); swap(); return; }
     t.ready.then(function () {
-      de.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + R + 'px at ' + x + 'px ' + y + 'px)'] },
-        { duration: 700, easing: 'cubic-bezier(.65,0,.25,1)', pseudoElement: '::view-transition-new(root)' });
+      de.animate({ clipPath: liquidFrames(x, y, R) }, { duration: 1700, easing: 'linear', pseudoElement: '::view-transition-new(root)' });
     }).catch(function () {});
     t.finished.then(function () { de.classList.remove('vt-ink'); }, function () { de.classList.remove('vt-ink'); });
   });
@@ -93,6 +130,12 @@
     void ico.offsetWidth; ico.classList.add('go');
   }
   window.gmCheck = gmCheck;
+  /* main buttons lean slightly toward the cursor (desktop only) */
+  if (!RM && matchMedia('(hover: hover) and (pointer: fine)').matches) Array.prototype.forEach.call(document.querySelectorAll('.hx-actions .btn,.calc-band .btn'), function (bt) {
+    bt.classList.add('mag');
+    bt.addEventListener('pointermove', function (e) { var r = bt.getBoundingClientRect(); bt.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * .18).toFixed(1) + 'px,' + ((e.clientY - r.top - r.height / 2) * .25).toFixed(1) + 'px)'; });
+    bt.addEventListener('pointerleave', function () { bt.style.transform = ''; });
+  });
 
   /* works carousel with depth: centre card sharp, side cards smaller and softly blurred */
   Array.prototype.forEach.call(document.querySelectorAll('.grid2.works3'), function (g) {

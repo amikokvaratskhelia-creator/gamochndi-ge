@@ -4,14 +4,14 @@
   if (Date.now() >= END || document.getElementById('ny-bar')) return;
   var en = document.body.classList.contains('en');
   var T = en
-    ? { txt: 'New Year offer: a free short Reel with your website (first 5 clients).', btn: 'Details', snowOn: 'Snow on', snowOff: 'Snow off', wa: 'Hello, I would like the New Year offer (website + free Reel).' }
-    : { txt: 'საახალწლო: საიტთან ერთად უფასო მოკლე რილსი (პირველ 5 კლიენტს).', btn: 'მინდა', snowOn: 'თოვლი ჩართულია', snowOff: 'თოვლი გამორთულია', wa: 'გამარჯობა, მინდა ახალი წლის შეთავაზება (საიტი + უფასო რილსი).' };
+    ? { txt: 'New Year prices until 31 December<span class="ny-x">, plus a free short Reel with your website for the first 5 clients</span>.', btn: 'Details', snowOn: 'Snow on', snowOff: 'Snow off', wa: 'Hello, I would like the New Year offer (website + free Reel).' }
+    : { txt: 'საახალწლო ფასები 31 დეკემბრამდე<span class="ny-x">, პირველ 5 კლიენტს საიტთან ერთად უფასო რილსიც</span>.', btn: 'მინდა', snowOn: 'თოვლი ჩართულია', snowOff: 'თოვლი გამორთულია', wa: 'გამარჯობა, მინდა ახალი წლის შეთავაზება (საიტი + უფასო რილსი).' };
   var st = document.createElement('style');
-  st.textContent = '#ny-bar{display:flex;align-items:center;justify-content:center;gap:10px;padding:7px 14px;background:#FFD400;color:#0B0B0D;font:600 13.5px/1.35 "Noto Sans Georgian",Inter,system-ui,sans-serif;text-align:center}' +
-    '#ny-bar a{flex:none;background:#0B0B0D;color:#FFD400;border-radius:999px;padding:4px 12px;font-size:12.5px;text-decoration:none}' +
+  st.textContent = '#ny-bar{display:flex;align-items:center;justify-content:center;gap:10px;padding:7px 14px;background:#15171C;color:#FFFFFF;font:600 13.5px/1.35 FiraGO,"Noto Sans Georgian",system-ui,sans-serif;text-align:center}' +
+    '#ny-bar a{flex:none;background:#FFD500;color:#15171C;border-radius:999px;padding:4px 12px;font-size:12.5px;text-decoration:none}' +
     '.brand{position:relative}.ny-hat{position:absolute;left:-6px;top:-13px;width:28px;height:24px;transform:rotate(-14deg);pointer-events:none}' +
-    '@media (max-width:480px){#ny-bar{font-size:12.5px;padding:6px 10px;text-align:left}}' +
-    '#ny-bar .ny-snow{flex:none;border:0;background:rgba(11,11,13,.12);color:#0B0B0D;border-radius:999px;width:26px;height:26px;padding:0;cursor:pointer;font-size:13px;line-height:26px}#ny-bar .ny-snow[aria-pressed="false"]{opacity:.4}' +
+    '@media (max-width:720px){#ny-bar .ny-x{display:none}}@media (max-width:480px){#ny-bar{font-size:12.5px;padding:6px 10px;text-align:left}}' +
+    '#ny-bar .ny-cd{flex:none;color:#FFD500;font-feature-settings:"tnum"}#ny-bar .ny-snow{flex:none;border:0;background:rgba(255,255,255,.14);color:#FFFFFF;border-radius:999px;width:26px;height:26px;padding:0;cursor:pointer;font-size:13px;line-height:26px}#ny-bar .ny-snow[aria-pressed="false"]{opacity:.4}' +
     '#ny-snow{position:fixed;inset:0;width:100%;height:100%;z-index:55;pointer-events:none}' +
     '#ny-deer{position:fixed;left:0;top:24vh;z-index:15;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35));transform:translate(-220px,30px);animation:nyFly 16s linear infinite;animation-delay:1.5s}' +
     '#ny-deer .ny-wave{display:flex;align-items:flex-end;animation:nyWave 1.7s ease-in-out infinite alternate}' +
@@ -39,18 +39,14 @@
   var br = document.querySelectorAll('.hdr a.brand');
   for (var i = 0; i < br.length; i++) br[i].insertAdjacentHTML('afterbegin', hat);
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var KEY = 'ny-snow', snowOn = !calm;
+  var KEY = 'ny-snow', snowOn = false;
   try { var saved = localStorage.getItem(KEY); if (saved === '0') snowOn = false; if (saved === '1') snowOn = true; } catch (e) {}
   bar.insertAdjacentHTML('beforeend', '<button type="button" class="ny-snow" aria-pressed="' + snowOn + '" title="' + (snowOn ? T.snowOn : T.snowOff) + '" aria-label="' + (snowOn ? T.snowOn : T.snowOff) + '">❄</button>');
-  /* small reindeer with a sleigh that flies across the sky on a wavy path now and then (under the header, clicks pass through) */
-  var deer = document.createElement('div'); deer.id = 'ny-deer'; deer.setAttribute('aria-hidden', 'true');
-  deer.innerHTML = '<div class="ny-wave"><svg class="ny-sl" viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg"><rect x="13" y="9" width="15" height="14" rx="2" fill="#2BA84A"/><path d="M20.5 9v14M13 15.5h15" stroke="#FFD400" stroke-width="2"/><rect x="29" y="13" width="12" height="10" rx="2" fill="#3B82F6"/><path d="M35 13v10" stroke="#F7F7F5" stroke-width="2"/><path d="M6 22h44c9 0 14 7 14 16v5H14c-6 0-8-4-8-9z" fill="#E5322D"/><path d="M6 22h44c9 0 14 7 14 16" fill="none" stroke="#FFD400" stroke-width="2.4" stroke-linecap="round"/><path d="M18 43v8M50 43v8" stroke="#C9A227" stroke-width="2.4"/><path d="M2 51h58c8 0 11-5 9-10" fill="none" stroke="#FFD400" stroke-width="3" stroke-linecap="round"/></svg><svg class="ny-rd" viewBox="0 0 120 92" xmlns="http://www.w3.org/2000/svg"><g class="ny-bob"><path d="M0 47C14 51 46 50 80 39" fill="none" stroke="#FFD400" stroke-width="1.6" stroke-linecap="round"/><g class="ny-lf"><g class="ny-leg b"><path d="M76 58h5l-.6 15-1 12h-4.2l.6-12z" fill="#7E4C27"/><rect x="75" y="84" width="6.4" height="3.6" rx="1.2" fill="#3A2312"/></g></g><g class="ny-lb"><g class="ny-leg "><path d="M40 58h5l-.6 15-1 12h-4.2l.6-12z" fill="#7E4C27"/><rect x="39" y="84" width="6.4" height="3.6" rx="1.2" fill="#3A2312"/></g></g><path d="M33 37c-7-4-11 0-8 4 2 2 5 1 8-1z" fill="#F2E3CF"/><path d="M30 44c0-11 14-15 32-14 14 1 24 3 26 13s-8 17-26 17-32-4-32-16z" fill="#A8683A"/><path d="M40 53c10 6 32 6 42-2-6 7-32 9-42 2z" fill="#D9A877"/><path d="M76 38c4-9 8-17 13-21l9 4c-4 7-7 16-10 25z" fill="#A8683A"/><path d="M78 37c6 2 12 2 17-2l2 5c-6 5-13 5-20 2z" fill="#FFD400"/><path d="M85 41l-3 11 4 1 3-11z" fill="#FF7A1A"/><g class="ny-head"><path d="M93 11c-2-5-5-9-9-11M89 4c-3 0-6 1-8 3M98 10c2-6 5-9 10-11M102 3c3 0 5 2 7 4" fill="none" stroke="#6B3F1D" stroke-width="2.6" stroke-linecap="round"/><path d="M90 15c-4-4-8-4-10-2 3 3 7 4 10 4z" fill="#8F5A2C"/><path d="M88 15c6-5 16-4 20 2 3 4 2 8-2 9-5 1-10-1-14-1-4-1-6-6-4-10z" fill="#B97A44"/><ellipse cx="105" cy="22" rx="5" ry="3.8" fill="#C98A55"/><circle cx="97" cy="16" r="1.5" fill="#0B0B0D"/><circle cx="97.5" cy="15.4" r=".5" fill="#fff"/><circle class="ny-nose" cx="110" cy="21" r="3.2" fill="#FF3D3D"/></g><g class="ny-lf"><g class="ny-leg "><path d="M78 58h5l-.6 15-1 12h-4.2l.6-12z" fill="#96592F"/><rect x="77" y="84" width="6.4" height="3.6" rx="1.2" fill="#3A2312"/></g></g><g class="ny-lb"><g class="ny-leg b"><path d="M42 58h5l-.6 15-1 12h-4.2l.6-12z" fill="#96592F"/><rect x="41" y="84" width="6.4" height="3.6" rx="1.2" fill="#3A2312"/></g></g></g></svg></div>';
-  document.body.appendChild(deer);
-  /* on phones keep the flight in a thin band right under the header, above the page text */
-  var hdr = document.querySelector('.hdr'), topQ = 0;
-  function deerTop() { topQ = 0; if (!hdr || window.innerWidth > 720) return; deer.style.setProperty('--ny-top', Math.max(0, Math.round(hdr.getBoundingClientRect().bottom) - 8) + 'px'); }
-  function deerTopQ() { if (!topQ) topQ = requestAnimationFrame(deerTop); }
-  deerTop(); window.addEventListener('scroll', deerTopQ, { passive: true }); window.addEventListener('resize', deerTopQ);
+  /* time left on the holiday prices */
+  var cd = document.createElement('span'); cd.className = 'ny-cd'; bar.insertBefore(cd, bar.querySelector('a'));
+  function left() { var ms = Math.max(0, END - Date.now()), d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5);
+    cd.textContent = en ? (d ? d + (d === 1 ? ' day ' : ' days ') : '') + h + ' h left' : 'დარჩა ' + (d ? d + ' დღე ' : '') + h + ' სთ'; }
+  left(); setInterval(left, 60000);
 
   /* light snow on a canvas, paused when the tab is hidden */
   var cv = null, ctx, flakes = [], raf = 0, W = 0, H = 0, dpr = 1;
@@ -73,7 +69,7 @@
       window.addEventListener('resize', size);
     }
     cv.style.display = '';
-    ctx.fillStyle = '#FFFFFF';
+    ctx.fillStyle = document.body.classList.contains('dark') ? '#FFFFFF' : '#9AA6B8';
     var n = W < 720 ? 45 : 95; flakes = [];
     for (var i = 0; i < n; i++) flakes.push(flake(false));
     if (!raf) raf = requestAnimationFrame(tick);

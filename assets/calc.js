@@ -1,6 +1,6 @@
 (function () {
   var f = document.getElementById('calc'); if (!f) return;
-  var en = document.body.classList.contains('en'), SITE = 600;
+  var en = document.body.classList.contains('en'), SITE = (window.gmPrice ? gmPrice(600) : 600);
   function fmt(n) { n = Math.round(n); var s = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); return en ? '$' + s : s + ' ₾'; }
   var $ = function (id) { return document.getElementById(id); };
   var plat = $('c-plat'), pct = $('c-pct'), pctOut = $('c-pct-out'), n = $('c-n'), price = $('c-price');
