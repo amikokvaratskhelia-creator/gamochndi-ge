@@ -4,8 +4,8 @@
   if (Date.now() >= END || document.getElementById('ny-bar')) return;
   var en = document.body.classList.contains('en');
   var T = en
-    ? { txt: 'New Year prices until 31 December<span class="ny-x">, plus a free short Reel with your website for the first 5 clients</span>.', btn: 'Details', snowOn: 'Snow on', snowOff: 'Snow off', wa: 'Hello, I would like the New Year offer (website + free Reel).' }
-    : { txt: 'საახალწლო ფასები 31 დეკემბრამდე<span class="ny-x">, პირველ 5 კლიენტს საიტთან ერთად უფასო რილსიც</span>.', btn: 'მინდა', snowOn: 'თოვლი ჩართულია', snowOff: 'თოვლი გამორთულია', wa: 'გამარჯობა, მინდა ახალი წლის შეთავაზება (საიტი + უფასო რილსი).' };
+    ? { txt: 'New Year prices until 31 December<span class="ny-x">, plus a free short Reel with your website for the first 5 clients</span>', btn: 'Details', snowOn: 'Snow on', snowOff: 'Snow off', wa: 'Hello, I would like the New Year offer (website + free Reel).' }
+    : { txt: 'საახალწლო ფასები 31 დეკემბრამდე<span class="ny-x">, პირველ 5 კლიენტს საიტთან ერთად უფასო რილსიც</span>', btn: 'მინდა', snowOn: 'თოვლი ჩართულია', snowOff: 'თოვლი გამორთულია', wa: 'გამარჯობა, მინდა ახალი წლის შეთავაზება (საიტი + უფასო რილსი).' };
   var st = document.createElement('style');
   st.textContent = '#ny-bar{display:flex;align-items:center;justify-content:center;gap:10px;padding:7px 14px;background:#15171C;color:#FFFFFF;font:600 13.5px/1.35 FiraGO,"Noto Sans Georgian",system-ui,sans-serif;text-align:center}' +
     '#ny-bar a{flex:none;background:#FFD500;color:#15171C;border-radius:999px;padding:4px 12px;font-size:12.5px;text-decoration:none}' +
