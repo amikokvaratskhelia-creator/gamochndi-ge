@@ -305,6 +305,23 @@
   // Analytics: put the real IDs here. Nothing loads while they are the placeholders.
   var GA_ID = 'G-XXXXXXX', PIXEL_ID = '1318699797338247';
   var gaOn = /^G-[A-Z0-9]+$/.test(GA_ID) && GA_ID !== 'G-XXXXXXX', pxOn = /^\d+$/.test(PIXEL_ID);
+  // Owner opt-out: gamochndi.ge/?notrack=1 stops analytics on this browser (kept in localStorage); ?notrack=0 turns it back on.
+  var noTrack = false;
+  try {
+    var ntq = location.search.match(/[?&]notrack=([01])(?:&|$)/);
+    if (ntq) {
+      if (ntq[1] === '1') localStorage.setItem('gm_notrack', '1'); else localStorage.removeItem('gm_notrack');
+      if (history.replaceState) history.replaceState(null, '', location.pathname + location.search.replace(/([?&])notrack=[01](&|$)/, function (m, a, b) { return b ? a : ''; }).replace(/[?&]$/, '') + location.hash);
+      var ntt = document.createElement('div');
+      ntt.textContent = ntq[1] === '1' ? 'ამ მოწყობილობაზე სტატისტიკა გამორთულია' : 'ამ მოწყობილობაზე სტატისტიკა ისევ ჩართულია';
+      ntt.setAttribute('role', 'status');
+      ntt.style.cssText = 'position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:99999;background:#111;color:#fff;font:500 14px/1.4 FiraGO,system-ui,sans-serif;padding:10px 16px;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:90vw;text-align:center';
+      document.body.appendChild(ntt);
+      setTimeout(function () { ntt.remove(); }, 3500);
+    }
+    noTrack = localStorage.getItem('gm_notrack') === '1';
+  } catch (e) {}
+  if (noTrack) { gaOn = false; pxOn = false; }
   if (gaOn) {
     var gs = document.createElement('script'); gs.async = true;
     gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID; document.head.appendChild(gs);
