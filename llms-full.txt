@@ -76,7 +76,7 @@ Gamochndi ეხმარება თბილისის მცირე ბ�
 ## ნამუშევრები (https://gamochndi.ge/works/)
 
 - **EV Auto Service** (https://evautoservice.ge): ელექტრო და ჰიბრიდული ავტომობილების სერვის ცენტრის საიტი თბილისში. სერვისები, მისამართი, შეფასებები და დარეკვის ღილაკი. რეალური კლიენტი.
-- **ქვაბის სპეციალისტი** (https://qvabis-specialisti.netlify.app): გათბობის ქვაბის ხელოსნის საიტი: სერვისები, შესრულებული სამუშაოები, FAQ, გამოძახება ერთი შეხებით. სანიმუშო საიტი.
+- **ქვაბის სპეციალისტი** (https://tbilad.ge): გათბობის ქვაბის ხელოსნის საიტი: სერვისები, შესრულებული სამუშაოები, FAQ, გამოძახება ერთი შეხებით. სანიმუშო საიტი.
 
 ## ხშირად დასმული კითხვები
 
@@ -185,7 +185,7 @@ No meetings needed. Plain language, no technical jargon. Fixed prices, no hidden
 ## Our work (https://gamochndi.ge/en/works/)
 
 - **EV Auto Service** (https://evautoservice.ge): website for an electric and hybrid car service center in Tbilisi with services, address, reviews and a call button. Real client.
-- **Boiler Specialist** (https://qvabis-specialisti.netlify.app): website for a central heating boiler technician with services, completed jobs, FAQ and one-tap call-out. Example site.
+- **Boiler Specialist** (https://tbilad.ge): website for a central heating boiler technician with services, completed jobs, FAQ and one-tap call-out. Example site.
 
 ## Frequently asked questions
 
