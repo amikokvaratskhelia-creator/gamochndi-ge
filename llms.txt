@@ -8,7 +8,7 @@ Full details in Georgian and English (all services, prices, process, FAQ, our wo
 
 ## Services and prices
 
-Prices in this section are in Georgian lari (GEL, ₾), as shown on the Georgian pages. The English pages (/en/) show the same numbers in US dollars ($).
+Prices in this section are in Georgian lari (GEL, ₾), as shown on the Georgian pages. The English pages (/en/) show the same prices in lari (₾).
 
 - Website design, One-page: 300 ₾ one-time, no monthly fee. One-page information website, no booking.
 - Website design, Start: 300 ₾ one-time + 50 ₾/month. Same as Business: several pages, online booking, one-time SEO included.
@@ -46,7 +46,7 @@ Prices in this section are in Georgian lari (GEL, ₾), as shown on the Georgian
 ## Main pages (English)
 
 - [Home](https://gamochndi.ge/en/): overview, prices and FAQ
-- [Website design](https://gamochndi.ge/en/website/): website design in Tbilisi from $300
+- [Website design](https://gamochndi.ge/en/website/): website design in Tbilisi from 300 ₾
 - [SEO](https://gamochndi.ge/en/seo/): SEO in Tbilisi
 - [Social media management](https://gamochndi.ge/en/social-media/): posts, AI videos and ads
 - [Ad management](https://gamochndi.ge/en/ads/): Facebook and Instagram ads

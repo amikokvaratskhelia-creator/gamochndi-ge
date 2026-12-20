@@ -7,7 +7,7 @@
   var en = document.body.classList.contains('en'), after = Date.now() >= END;
   window.GM_PRICE_AFTER = after;
   window.gmPrice = function (n) { return after && MAP[n] ? MAP[n] : n; };
-  function money(n) { return en ? '$' + n : n + ' ₾'; }
+  function money(n) { return n + ' ₾'; }
   var PRICE_SEL = '.plan-price,.prow-price,.price,.pricebox .big,.duo b,.ptag-n,[data-p]';
   function skip(el) { return !!(el.closest && el.closest('[data-noprice],#calc .cx-num,script,style,textarea,input')); }
   function numOf(el) { var t = (el.firstChild && el.firstChild.nodeType === 3 ? el.firstChild.textContent : el.textContent) || ''; var m = t.replace(/\s/g, '').match(/\$?(\d{2,4})/); return m ? +m[1] : 0; }

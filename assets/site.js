@@ -247,12 +247,12 @@
     if (!nameEl || !priceEl) return;
     var name = nameEl.textContent.trim(), small = priceEl.querySelector('small');
     var num = (priceEl.firstChild && priceEl.firstChild.textContent || '').replace(/[^\d]/g, '');
-    var monthly = small && /^\s*\//.test(small.textContent), price = (en ? '$' + num : num + ' ₾') + (monthly ? (en ? '/month' : '/თვე') : '');
+    var monthly = small && /^\s*\//.test(small.textContent), price = (num + ' ₾') + (monthly ? (en ? '/month' : '/თვე') : '');
     var alt = card.querySelector('.plan-alt b'), hasInst = !!alt;
     Array.prototype.forEach.call(card.querySelectorAll('a[href^="https://wa.me/"]'), function (a) {
       var site = /შეუკვეთეთ|Order/.test(a.textContent), inst = a.hasAttribute('data-inst'), msg;
       if (site) {
-        msg = en ? 'Hello, I am interested in the $' + num + ' website (' + name + ' plan)' : 'გამარჯობა, დაინტერესებული ვარ ' + num + '-ლარიანი საიტის შეძენით (პაკეტი „' + name + '“)';
+        msg = en ? 'Hello, I am interested in the ' + num + ' ₾ website (' + name + ' plan)' : 'გამარჯობა, დაინტერესებული ვარ ' + num + '-ლარიანი საიტის შეძენით (პაკეტი „' + name + '“)';
         if (inst) msg += en ? ', paid in instalments: ' + alt.textContent + ' for 7 months.' : ', განვადებით: ' + alt.textContent + ', 7 თვე.';
         else msg += hasInst ? (en ? ', paid in one payment.' : ', ერთიანად გადახდით.') : '.';
       } else {
