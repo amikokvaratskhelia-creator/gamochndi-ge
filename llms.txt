@@ -17,8 +17,12 @@ Prices in this section are in Georgian lari (GEL, ₾), as shown on the Georgian
 - Instalments for Business and Premium: 100 ₾/month or 150 ₾/month for 7 months (700 / 1050 ₾ total), no interest, no bank. First payment on the order day, then the same date each month, in advance. Start is one payment only.
 - SEO: 600 ₾ one-time or 300 ₾/month. Only on websites Gamochndi built.
 - Facebook and Instagram ad management: 600 ₾/month (1 campaign, 1 platform, up to 5 client videos a month, weekly report). The ad budget is separate and paid to Meta directly.
+- Social media management, SMM Start: 450 ₾/month (8 posts and 2 AI reels on Facebook and Instagram, design, captions, short monthly report; ad budget separate, paid to Meta).
 - Social media management, Standard: 1000 ₾/month (12 posts incl. 4 AI videos, captions, publishing, ad management).
 - Social media management, Premium: 1500 ₾/month (20 posts incl. 8 AI videos, Stories, ad management, monthly report).
+- Domain: the client pays for the domain separately, in every website package.
+- Free demo: built within 24 hours; if the client does not like it, they pay nothing.
+- From 1 January 2027 the One-page website is 400 ₾ + 50 ₾/month and Business is 799 ₾.
 
 ## Contact
 
@@ -34,7 +38,7 @@ Prices in this section are in Georgian lari (GEL, ₾), as shown on the Georgian
 - [Home](https://gamochndi.ge/): what Gamochndi does, all prices at a glance, FAQ
 - [ვებსაიტის დამზადება](https://gamochndi.ge/website/): website design in Tbilisi, 4 plans: 300, 300, 600 and 999 ₾
 - [SEO](https://gamochndi.ge/seo/): SEO in Tbilisi, 600 ₾ one-time or 300 ₾/month
-- [სოციალური მედია](https://gamochndi.ge/social-media/): social media management, 1000 and 1500 ₾/month
+- [სოციალური მედია](https://gamochndi.ge/social-media/): social media management, 450, 1000 and 1500 ₾/month
 - [რეკლამის მართვა](https://gamochndi.ge/ads/): Facebook and Instagram ad management, 600 ₾/month
 - [ფასები](https://gamochndi.ge/pricing/): every price and the payment terms
 - [საკომისიოს კალკულატორი](https://gamochndi.ge/calculator/): how much Booking.com, Airbnb, Fresha, Glovo or Wolt commission costs per month/year vs a one-time 600 ₾ website with booking; free demo request (demo site in 24 hours)

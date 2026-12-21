@@ -27,7 +27,7 @@ Gamochndi ეხმარება თბილისის მცირე ბ�
 
 ### ვებსაიტის დამზადება (https://gamochndi.ge/website/)
 
-ოთხი პაკეტი, ოთხივე ერთჯერადი გადახდით:
+ოთხი პაკეტი. თვიური გადასახადი არ აქვს ბიზნესს და პრემიუმს, სტარტს თვეში 50 ₾ ემატება. დომენს კლიენტი იხდის ცალკე. 1 იანვრიდან ერთგვერდიანი 400 ₾ + 50 ₾ თვეში, ბიზნესი 799 ₾.
 
 - **ერთგვერდიანი: 300 ₾**, თვიური გადასახადის გარეშე. ერთგვერდიანი საინფორმაციო საიტი: ფასები, რუკა და დარეკვის ღილაკი, ტელეფონზე მორგებული. ონლაინ ჯავშნის გარეშე.
 - **სტარტი: 300 ₾** + 50 ₾ თვეში. იგივე, რაც ბიზნესი: რამდენიმე გვერდი, ლამაზი დიზაინი, ონლაინ ჯავშანი, ერთჯერადი SEO შედის.
@@ -48,12 +48,13 @@ Gamochndi ეხმარება თბილისის მცირე ბ�
 
 ### სოციალური მედიის მართვა (https://gamochndi.ge/social-media/)
 
+- **SMM სტარტი: 450 ₾ თვეში.** 8 პოსტი და 2 AI რილსი Facebook-სა და Instagram-ზე, დიზაინი და ტექსტები, მოკლე თვიური ანგარიში. რეკლამის ბიუჯეტი ცალკეა (Meta-ს უხდით).
 - **Standard: 1000 ₾ თვეში.** 12 პოსტი, მათ შორის 4 AI ვიდეო, ტექსტები, გამოქვეყნება, რეკლამის მართვა.
 - **Premium: 1500 ₾ თვეში.** 20 პოსტი, მათ შორის 8 AI ვიდეო, Stories, რეკლამის მართვა, თვიური ანგარიში.
 
 ### პირობები (https://gamochndi.ge/pricing/)
 
-გადახდა წინასწარ ხდება. თუ სამუშაო უკვე დაწყებულია, თანხა არ ბრუნდება. სარეკლამო ბიუჯეტი ცალკეა.
+დემოს 24 საათში უფასოდ ვაკეთებთ. თუ არ მოგეწონათ, არაფერს იხდით. გადახდა წინასწარ ხდება. თუ სამუშაო უკვე დაწყებულია, თანხა არ ბრუნდება. სარეკლამო ბიუჯეტი ცალკეა. დომენს კლიენტი იხდის ცალკე.
 
 ## ვისთვის ვმუშაობთ
 
@@ -136,7 +137,7 @@ Prices in this section are in Georgian lari (GEL, ₾), as shown on the Georgian
 
 ### Website design (https://gamochndi.ge/en/website/)
 
-Four plans, all a one-time payment:
+Four plans. Business and Premium have no monthly fee; Start adds 50 ₾ a month. The client pays for the domain separately. From 1 January 2027 One-page is 400 ₾ + 50 ₾ a month and Business is 799 ₾.
 
 - **One-page: 300 ₾**, no monthly fee. One-page information website with prices, map and a call button, made for phones. No online booking.
 - **Start: 300 ₾** + 50 ₾ a month. Same as Business: several pages, polished design, online booking, one-time SEO included.
@@ -157,12 +158,13 @@ Four plans, all a one-time payment:
 
 ### Social media management (https://gamochndi.ge/en/social-media/)
 
+- **SMM Start: 450 ₾ a month.** 8 posts and 2 AI reels on Facebook and Instagram, design and captions, short monthly report. The ad budget is separate (paid to Meta).
 - **Standard: 1000 ₾ a month.** 12 posts incl. 4 AI videos, captions, publishing, ad management.
 - **Premium: 1500 ₾ a month.** 20 posts incl. 8 AI videos, Stories, ad management, monthly report.
 
 ### Terms (https://gamochndi.ge/en/pricing/)
 
-Payment is upfront. If work has already started, it is not refunded. The ad budget is separate.
+We build the demo free within 24 hours; if you do not like it, you pay nothing. Payment is upfront. If work has already started, it is not refunded. The ad budget is separate. The client pays for the domain separately.
 
 ## Who we work with
 

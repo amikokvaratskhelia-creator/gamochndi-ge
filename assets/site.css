@@ -1184,3 +1184,9 @@ html.vt-ink *,html.vt-ink *::before,html.vt-ink *::after{transition:none!importa
 .vt-lang-ink{position:fixed;inset:0;pointer-events:none;view-transition-name:gm-ink}
 ::view-transition-group(gm-ink){animation:none}
 ::view-transition-new(gm-ink){animation:none;background:#FFD500}
+
+/* 2026-12-21: texts that switch on 1 Jan 2027 (prices.js adds .prices-2027); domain line; no-monthly-fee block */
+html:not(.prices-2027) [data-2027-only]{display:none!important}
+.plan-dom{margin:2px 0 0;font-size:13px;line-height:1.45;color:var(--muted)}
+.pk .plan-dom{margin:0 0 14px}
+.nofee-t{display:block;margin-bottom:6px;font-size:17px}

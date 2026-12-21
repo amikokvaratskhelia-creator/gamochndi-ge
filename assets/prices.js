@@ -1,6 +1,8 @@
 /* New Year pricing. Until 31 Dec 2026 23:59 (Tbilisi) the current prices are the holiday discount and the
    1 January price is shown struck through next to them. From 1 Jan 2027 the new prices replace the old ones
-   everywhere on the page by themselves. Calculator inputs and results are left alone (data-noprice). */
+   everywhere on the page by themselves. Calculator inputs and results are left alone (data-noprice).
+   Text that only holds from 1 Jan sits in [data-2027-only] (hidden until then, already in 2027 prices, never remapped);
+   text that only holds until 31 Dec sits in [data-ny-only]. data-was on a price overrides the struck 1 January label. */
 (function () {
   var END = new Date('2027-01-01T00:00:00+04:00').getTime();
   var MAP = { 300: 400, 600: 799, 999: 1299, 1000: 1299, 1500: 1999, 100: 130, 150: 200, 700: 910, 1050: 1400 };
@@ -9,15 +11,16 @@
   window.gmPrice = function (n) { return after && MAP[n] ? MAP[n] : n; };
   function money(n) { return n + ' ₾'; }
   var PRICE_SEL = '.plan-price,.prow-price,.price,.pricebox .big,.duo b,.ptag-n,[data-p]';
-  function skip(el) { return !!(el.closest && el.closest('[data-noprice],#calc .cx-num,script,style,textarea,input')); }
+  function skip(el) { return !!(el.closest && el.closest('[data-noprice],[data-2027-only],#calc .cx-num,script,style,textarea,input')); }
   function numOf(el) { var t = (el.firstChild && el.firstChild.nodeType === 3 ? el.firstChild.textContent : el.textContent) || ''; var m = t.replace(/\s/g, '').match(/\$?(\d{2,4})/); return m ? +m[1] : 0; }
   if (!after) {
     // struck-through 1 January price next to each price
     Array.prototype.forEach.call(document.querySelectorAll(PRICE_SEL), function (el) {
       if (skip(el) || el.querySelector('.was')) return;
       var n = numOf(el); if (!MAP[n] || n < 300) return;
-      var s = document.createElement('s'); s.className = 'was'; s.textContent = money(MAP[n]);
-      s.setAttribute('aria-label', (en ? 'from 1 January ' : '1 იანვრიდან ') + money(MAP[n]));
+      var w = el.getAttribute('data-was') || money(MAP[n]);
+      var s = document.createElement('s'); s.className = 'was'; s.textContent = w;
+      s.setAttribute('aria-label', (en ? 'from 1 January ' : '1 იანვრიდან ') + w);
       el.appendChild(s);
     });
     // countdown to the end of the discount
