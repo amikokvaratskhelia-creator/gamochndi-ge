@@ -1155,7 +1155,9 @@ html.vt-ink *,html.vt-ink *::before,html.vt-ink *::after{transition:none!importa
  .ms-c b{font-size:2.8cqw}.ms-p{font-size:4.2cqw}
  .rs-toast{font-size:2.8cqw}.rs-toast b{font-size:3cqw}.rs-toast small{font-size:2.5cqw}
  .rs-count{font-size:2.6cqw}.rs-count b{font-size:4cqw}
- .hx h1{font-size:34px;margin-bottom:16px}
+ .hx h1{font-size:28px;line-height:1.12;margin-bottom:12px}
+ .hx .lead{font-size:17px}
+ .hx .hx-long{display:none}.hx .hx-short{display:inline}
  .hx-actions{margin-top:24px}
  .hx-actions .btn-ghost{display:none}
  .hx-facts{margin-top:20px;gap:6px 18px;font-size:14px}
@@ -1190,3 +1192,6 @@ html:not(.prices-2027) [data-2027-only]{display:none!important}
 .plan-dom{margin:2px 0 0;font-size:13px;line-height:1.45;color:var(--muted)}
 .pk .plan-dom{margin:0 0 14px}
 .nofee-t{display:block;margin-bottom:6px;font-size:17px}
+
+/* 2026-12-21: short hero subtitle on phones only */
+.hx-short{display:none}
