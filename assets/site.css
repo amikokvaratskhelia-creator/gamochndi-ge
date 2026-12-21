@@ -1155,7 +1155,7 @@ html.vt-ink *,html.vt-ink *::before,html.vt-ink *::after{transition:none!importa
  .ms-c b{font-size:2.8cqw}.ms-p{font-size:4.2cqw}
  .rs-toast{font-size:2.8cqw}.rs-toast b{font-size:3cqw}.rs-toast small{font-size:2.5cqw}
  .rs-count{font-size:2.6cqw}.rs-count b{font-size:4cqw}
- .hx h1{font-size:28px;line-height:1.12;margin-bottom:12px}
+ .hx h1{font-size:28px;line-height:1.12;margin-bottom:12px;max-width:none}
  .hx .lead{font-size:17px}
  .hx .hx-long{display:none}.hx .hx-short{display:inline}
  .hx-actions{margin-top:24px}
