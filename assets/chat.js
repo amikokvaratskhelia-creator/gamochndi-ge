@@ -2,7 +2,7 @@
 (function () {
   if (document.getElementById('gc-fab')) return;
   var en = document.body.classList.contains('en') || document.documentElement.lang === 'en';
-  var NY = Date.now() < new Date('2027-01-01T00:00:00+04:00').getTime();
+  var NY = Date.now() < new Date('2026-12-01T00:00:00+04:00').getTime();
   var WA = 'https://wa.me/995593519476';
   var P = en ? '/en' : '';
   var L = en ? {

@@ -4,7 +4,7 @@
    Text that only holds from 1 Jan sits in [data-2027-only] (hidden until then, already in 2027 prices, never remapped);
    text that only holds until 31 Dec sits in [data-ny-only]. data-was on a price overrides the struck 1 January label. */
 (function () {
-  var END = new Date('2027-01-01T00:00:00+04:00').getTime();
+  var END = new Date('2026-12-01T00:00:00+04:00').getTime();
   var MAP = { 300: 400, 600: 799, 999: 1299, 1000: 1299, 1500: 1999, 100: 130, 150: 200, 700: 910, 1050: 1400 };
   var en = document.body.classList.contains('en'), after = Date.now() >= END;
   window.GM_PRICE_AFTER = after;
