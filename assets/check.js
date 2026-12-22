@@ -157,7 +157,8 @@ function gmQuizWa(D, L, biz, res){
                  phone: state.f.phone, score: res.score + '/100', missing: res.fixes.join('; '), answers: flat.join('\n'), consent: 'yes ' + new Date().toISOString() };
     data._subject = 'gamochndi.ge: უფასო შემოწმება, ' + state.f.business;
     /* forms go to Formspree: the site is on Cloudflare Pages, which has no form handling */
-    try { fetch((window.GM_FORM_URL || 'https://formspree.io/f/xnpvdowb'), { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) }).catch(function () {}); } catch (e) {}
+    try { fetch((window.GM_FORM_URL || 'https://formspree.io/f/xnpvdowb'), { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { if (r.ok && window.gmLead) gmLead('free check'); }).catch(function () {}); } catch (e) {}
   }
 
   function renderResult() {
