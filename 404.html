@@ -20,6 +20,36 @@
 <link rel="preload" href="/assets/fonts/firago-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/firago-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=2027j">
+<style>/* Small repairs for every page of the site, added to each page when it is built. */
+.gm.light .plan-alt b,
+.gm.light .calc-link b,
+.gm.light .fee-free,
+.gm.light main p a[href^='mailto:'] {
+  color: var(--text);
+}
+.gm .cx-live,
+.gm .cx-live * {
+  color: #15171c;
+}
+/* an open phone menu is not covered by the bottom bar and the chat */
+body:has(.mmenu:not([hidden])) :is(.mbar, #gc-fab, #gc-tip) {
+  visibility: hidden;
+}
+/* the chat's hint leaves by itself after ten seconds */
+#gc-tip {
+  animation: gcIn 0.35s ease-out, gc-tip-away 0.4s 10s forwards !important;
+}
+@keyframes gc-tip-away {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+/* the slight blur of the side cards stopped the page for a moment when they first appeared */
+#works .wk-it {
+  filter: none !important;
+}
+</style>
 </head>
 <body class="gm light ka">
 <script>try{if(localStorage.getItem('gm-theme')==='dark'){document.body.classList.remove('light');document.body.classList.add('dark')}}catch(e){}if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.body.classList.add('io')}</script><script src="/assets/vt.js?v=1"></script>

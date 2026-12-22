@@ -24,6 +24,36 @@
 <link rel="preload" href="/assets/fonts/firago-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=2027j">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://gamochndi.ge/#organization","name":"Gamochndi","url":"https://gamochndi.ge/","description":"Gamochndi არის ონლაინ სააგენტო თბილისში. მცირე ბიზნესებს ვუკეთებთ ვებსაიტებს (300 ₾-დან), SEO-ს, სოციალური მედიის მართვას და Facebook/Instagram რეკლამის მართვას.","logo":{"@type":"ImageObject","url":"https://gamochndi.ge/assets/logo-full.png"},"image":"https://gamochndi.ge/assets/og-image.png","telephone":"+995593519476","email":"gamochndi@gmail.com","priceRange":"300–1500 ₾","currenciesAccepted":"GEL","address":{"@type":"PostalAddress","addressLocality":"Tbilisi","addressCountry":"GE"},"areaServed":[{"@type":"City","name":"Tbilisi"},{"@type":"Country","name":"Georgia"}],"knowsAbout":["Website design","SEO","Local SEO","Google Maps","Generative engine optimisation (GEO)","Social media management","Facebook ads","Instagram ads"],"contactPoint":{"@type":"ContactPoint","contactType":"customer service","telephone":"+995593519476","email":"gamochndi@gmail.com","availableLanguage":["ka","en"]},"sameAs":["https://www.instagram.com/gamochndi","https://www.facebook.com/profile.php?id=61596670581713","https://www.tiktok.com/@gamochndi5"]},{"@type":"WebSite","@id":"https://gamochndi.ge/#website","url":"https://gamochndi.ge/","name":"Gamochndi","inLanguage":["ka","en"],"publisher":{"@id":"https://gamochndi.ge/#organization"}},{"@type":"BreadcrumbList","@id":"https://gamochndi.ge/blog/what-is-seo/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"მთავარი","item":"https://gamochndi.ge/"},{"@type":"ListItem","position":2,"name":"ბლოგი","item":"https://gamochndi.ge/blog/"},{"@type":"ListItem","position":3,"name":"რა არის SEO","item":"https://gamochndi.ge/blog/what-is-seo/"}]},{"@type":"WebPage","@id":"https://gamochndi.ge/blog/what-is-seo/#webpage","url":"https://gamochndi.ge/blog/what-is-seo/","name":"რა არის SEO მარტივი ენით და სჭირდება თუ არა თქვენს ბიზნესს · Gamochndi","description":"SEO მარტივად: რას ნიშნავს, როგორ მუშაობს, რამდენ ხანში ჩანს შედეგი და რა ღირს. ახსნა მცირე ბიზნესის მფლობელებისთვის, ტექნიკური ტერმინების გარეშე.","inLanguage":"ka","isPartOf":{"@id":"https://gamochndi.ge/#website"},"breadcrumb":{"@id":"https://gamochndi.ge/blog/what-is-seo/#breadcrumb"},"about":{"@id":"https://gamochndi.ge/#organization"},"dateModified":"2026-12-16"},{"@type":"FAQPage","@id":"https://gamochndi.ge/blog/what-is-seo/#faq","mainEntity":[{"@type":"Question","name":"რა არის SEO?","acceptedAnswer":{"@type":"Answer","text":"SEO არის სამუშაო, რომელიც საიტს ისე აწყობს, რომ Google-მა ის მაღლა აჩვენოს, როცა ხალხი თქვენს სერვისს ეძებს."}},{"@type":"Question","name":"რამდენ ხანში ჩანს SEO-ს შედეგი?","acceptedAnswer":{"@type":"Answer","text":"ჩვეულებრივ რამდენიმე კვირიდან რამდენიმე თვემდე. ახალი საიტი Google-ში რამდენიმე დღეში ჩნდება."}},{"@type":"Question","name":"რა ღირს SEO?","acceptedAnswer":{"@type":"Answer","text":"Gamochndi-ში SEO ღირს 600 ₾ ერთჯერადად ან 300 ₾ თვეში, მხოლოდ ჩვენ მიერ აწყობილ საიტებზე."}}]},{"inLanguage":"ka","datePublished":"2026-12-01","description":"SEO მარტივად: რას ნიშნავს, როგორ მუშაობს, რამდენ ხანში ჩანს შედეგი და რა ღირს. ახსნა მცირე ბიზნესის მფლობელებისთვის, ტექნიკური ტერმინების გარეშე.","@type":"BlogPosting","dateModified":"2026-12-01","headline":"რა არის SEO მარტივი ენით","image":"https://gamochndi.ge/assets/og-image.png","mainEntityOfPage":"https://gamochndi.ge/blog/what-is-seo/","@id":"https://gamochndi.ge/blog/what-is-seo/#article","author":{"@type":"Organization","@id":"https://gamochndi.ge/#organization","name":"Gamochndi","url":"https://gamochndi.ge/"},"publisher":{"@id":"https://gamochndi.ge/#organization"},"isPartOf":{"@id":"https://gamochndi.ge/blog/"}}]}</script>
+<style>/* Small repairs for every page of the site, added to each page when it is built. */
+.gm.light .plan-alt b,
+.gm.light .calc-link b,
+.gm.light .fee-free,
+.gm.light main p a[href^='mailto:'] {
+  color: var(--text);
+}
+.gm .cx-live,
+.gm .cx-live * {
+  color: #15171c;
+}
+/* an open phone menu is not covered by the bottom bar and the chat */
+body:has(.mmenu:not([hidden])) :is(.mbar, #gc-fab, #gc-tip) {
+  visibility: hidden;
+}
+/* the chat's hint leaves by itself after ten seconds */
+#gc-tip {
+  animation: gcIn 0.35s ease-out, gc-tip-away 0.4s 10s forwards !important;
+}
+@keyframes gc-tip-away {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+/* the slight blur of the side cards stopped the page for a moment when they first appeared */
+#works .wk-it {
+  filter: none !important;
+}
+</style>
 </head>
 <body class="gm light ka">
 <script>try{if(localStorage.getItem('gm-theme')==='dark'){document.body.classList.remove('light');document.body.classList.add('dark')}}catch(e){}if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.body.classList.add('io')}</script><script src="/assets/vt.js?v=1"></script>

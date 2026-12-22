@@ -24,6 +24,36 @@
 <link rel="preload" href="/assets/fonts/firago-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=2027j">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://gamochndi.ge/#organization","name":"Gamochndi","url":"https://gamochndi.ge/","description":"Gamochndi is an online agency in Tbilisi, Georgia. We build websites (from 300 ₾), do SEO, and manage social media and Facebook/Instagram ads for small businesses.","logo":{"@type":"ImageObject","url":"https://gamochndi.ge/assets/logo-full.png"},"image":"https://gamochndi.ge/assets/og-image.png","telephone":"+995593519476","email":"gamochndi@gmail.com","priceRange":"300–1500 ₾","currenciesAccepted":"GEL","address":{"@type":"PostalAddress","addressLocality":"Tbilisi","addressCountry":"GE"},"areaServed":[{"@type":"City","name":"Tbilisi"},{"@type":"Country","name":"Georgia"}],"knowsAbout":["Website design","SEO","Local SEO","Google Maps","Generative engine optimisation (GEO)","Social media management","Facebook ads","Instagram ads"],"contactPoint":{"@type":"ContactPoint","contactType":"customer service","telephone":"+995593519476","email":"gamochndi@gmail.com","availableLanguage":["ka","en"]},"sameAs":["https://www.instagram.com/gamochndi","https://www.facebook.com/profile.php?id=61596670581713","https://www.tiktok.com/@gamochndi5"]},{"@type":"WebSite","@id":"https://gamochndi.ge/#website","url":"https://gamochndi.ge/","name":"Gamochndi","inLanguage":["ka","en"],"publisher":{"@id":"https://gamochndi.ge/#organization"}},{"@type":"BreadcrumbList","@id":"https://gamochndi.ge/en/seo/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gamochndi.ge/en/"},{"@type":"ListItem","position":2,"name":"SEO","item":"https://gamochndi.ge/en/seo/"}]},{"@type":"WebPage","@id":"https://gamochndi.ge/en/seo/#webpage","url":"https://gamochndi.ge/en/seo/","name":"SEO in Tbilisi · 600 ₾ one-time, 300 ₾/month · Gamochndi","description":"SEO for websites we built: 600 ₾ one-time or 300 ₾ a month. Show up on Google when customers are looking for you.","inLanguage":"en","isPartOf":{"@id":"https://gamochndi.ge/#website"},"breadcrumb":{"@id":"https://gamochndi.ge/en/seo/#breadcrumb"},"about":{"@id":"https://gamochndi.ge/#organization"},"dateModified":"2026-12-16"},{"@type":"FAQPage","@id":"https://gamochndi.ge/en/seo/#faq","mainEntity":[{"@type":"Question","name":"What is SEO?","acceptedAnswer":{"@type":"Answer","text":"Preparing your website so Google shows your business in search results."}},{"@type":"Question","name":"How soon will I see results?","acceptedAnswer":{"@type":"Answer","text":"A website appears on Google within a few days. SEO takes from a few weeks to a few months to show results."}},{"@type":"Question","name":"Do you do SEO on websites built by others?","acceptedAnswer":{"@type":"Answer","text":"No. We only do SEO on websites we built. If you do not have a website yet, we build it first and then do the SEO."}},{"@type":"Question","name":"Do you guarantee first place on Google?","acceptedAnswer":{"@type":"Answer","text":"Nobody can guarantee first place. But a well-built website greatly increases your chances of getting customers."}},{"@type":"Question","name":"Who does SEO in Tbilisi?","acceptedAnswer":{"@type":"Answer","text":"Gamochndi does SEO for 600 ₾ one-time or 300 ₾ a month, only on websites it built."}}]},{"@type":"Service","@id":"https://gamochndi.ge/en/seo/#service","name":"Search engine optimisation (SEO)","serviceType":"Search engine optimisation (SEO)","description":"SEO for websites we built: 600 ₾ one-time or 300 ₾ a month. Show up on Google when customers are looking for you.","url":"https://gamochndi.ge/en/seo/","inLanguage":"en","provider":{"@id":"https://gamochndi.ge/#organization"},"areaServed":{"@type":"City","name":"Tbilisi"},"offers":[{"@type":"Offer","name":"One-time SEO","price":"600","priceCurrency":"GEL","url":"https://gamochndi.ge/en/seo/","availability":"https://schema.org/InStock","seller":{"@id":"https://gamochndi.ge/#organization"}},{"@type":"Offer","name":"Monthly SEO","price":"300","priceCurrency":"GEL","url":"https://gamochndi.ge/en/seo/","availability":"https://schema.org/InStock","seller":{"@id":"https://gamochndi.ge/#organization"},"priceSpecification":{"@type":"UnitPriceSpecification","price":"300","priceCurrency":"GEL","unitCode":"MON"}}]}]}</script>
+<style>/* Small repairs for every page of the site, added to each page when it is built. */
+.gm.light .plan-alt b,
+.gm.light .calc-link b,
+.gm.light .fee-free,
+.gm.light main p a[href^='mailto:'] {
+  color: var(--text);
+}
+.gm .cx-live,
+.gm .cx-live * {
+  color: #15171c;
+}
+/* an open phone menu is not covered by the bottom bar and the chat */
+body:has(.mmenu:not([hidden])) :is(.mbar, #gc-fab, #gc-tip) {
+  visibility: hidden;
+}
+/* the chat's hint leaves by itself after ten seconds */
+#gc-tip {
+  animation: gcIn 0.35s ease-out, gc-tip-away 0.4s 10s forwards !important;
+}
+@keyframes gc-tip-away {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+/* the slight blur of the side cards stopped the page for a moment when they first appeared */
+#works .wk-it {
+  filter: none !important;
+}
+</style>
 </head>
 <body class="gm light en">
 <script>try{if(localStorage.getItem('gm-theme')==='dark'){document.body.classList.remove('light');document.body.classList.add('dark')}}catch(e){}if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.body.classList.add('io')}</script><script src="/assets/vt.js?v=1"></script>

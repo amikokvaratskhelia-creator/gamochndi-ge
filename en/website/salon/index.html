@@ -24,6 +24,36 @@
 <link rel="preload" href="/assets/fonts/firago-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=2027j">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://gamochndi.ge/#organization","name":"Gamochndi","url":"https://gamochndi.ge/","description":"Gamochndi is an online agency in Tbilisi, Georgia. We build websites (from 300 ₾), do SEO, and manage social media and Facebook/Instagram ads for small businesses.","logo":{"@type":"ImageObject","url":"https://gamochndi.ge/assets/logo-full.png"},"image":"https://gamochndi.ge/assets/og-image.png","telephone":"+995593519476","email":"gamochndi@gmail.com","priceRange":"300–1500 ₾","currenciesAccepted":"GEL","address":{"@type":"PostalAddress","addressLocality":"Tbilisi","addressCountry":"GE"},"areaServed":[{"@type":"City","name":"Tbilisi"},{"@type":"Country","name":"Georgia"}],"knowsAbout":["Website design","SEO","Local SEO","Google Maps","Generative engine optimisation (GEO)","Social media management","Facebook ads","Instagram ads"],"contactPoint":{"@type":"ContactPoint","contactType":"customer service","telephone":"+995593519476","email":"gamochndi@gmail.com","availableLanguage":["ka","en"]},"sameAs":["https://www.instagram.com/gamochndi","https://www.facebook.com/profile.php?id=61596670581713","https://www.tiktok.com/@gamochndi5"]},{"@type":"WebSite","@id":"https://gamochndi.ge/#website","url":"https://gamochndi.ge/","name":"Gamochndi","inLanguage":["ka","en"],"publisher":{"@id":"https://gamochndi.ge/#organization"}},{"@type":"BreadcrumbList","@id":"https://gamochndi.ge/en/website/salon/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gamochndi.ge/en/"},{"@type":"ListItem","position":2,"name":"Websites","item":"https://gamochndi.ge/en/website/"},{"@type":"ListItem","position":3,"name":"Website for a salon","item":"https://gamochndi.ge/en/website/salon/"}]},{"@type":"WebPage","@id":"https://gamochndi.ge/en/website/salon/#webpage","url":"https://gamochndi.ge/en/website/salon/","name":"Website for a beauty salon with online booking · Gamochndi","description":"A website for a beauty salon in Tbilisi: services and prices, photos of your work, online booking and showing up on Google. From 300 ₾.","inLanguage":"en","isPartOf":{"@id":"https://gamochndi.ge/#website"},"breadcrumb":{"@id":"https://gamochndi.ge/en/website/salon/#breadcrumb"},"about":{"@id":"https://gamochndi.ge/#organization"},"dateModified":"2026-12-16"},{"@type":"FAQPage","@id":"https://gamochndi.ge/en/website/salon/#faq","mainEntity":[{"@type":"Question","name":"Can customers book on the website?","acceptedAnswer":{"@type":"Answer","text":"Yes, online booking is included in Business (600 ₾) and Premium (999 ₾). You get a message for every booking."}},{"@type":"Question","name":"How much does a salon website cost?","acceptedAnswer":{"@type":"Answer","text":"One-page 300 ₾ (no booking), Business 600 ₾, Premium 999 ₾, all three with no monthly fee. Start 300 ₾ + 50 ₾/month (same as Business)."}},{"@type":"Question","name":"I have Instagram, why do I need a website?","acceptedAnswer":{"@type":"Answer","text":"A website lets people who search for salons on Google find you and book without messaging. Instagram and a website work best together."}}]},{"offers":[{"price":"300","priceCurrency":"GEL","name":"One-page","@type":"Offer","url":"https://gamochndi.ge/en/website/salon/","seller":{"@id":"https://gamochndi.ge/#organization"}},{"price":"300","priceCurrency":"GEL","name":"Start","@type":"Offer","url":"https://gamochndi.ge/en/website/salon/","seller":{"@id":"https://gamochndi.ge/#organization"}},{"price":"600","priceCurrency":"GEL","name":"Business","@type":"Offer","url":"https://gamochndi.ge/en/website/salon/","seller":{"@id":"https://gamochndi.ge/#organization"}},{"price":"999","priceCurrency":"GEL","name":"Premium","@type":"Offer","url":"https://gamochndi.ge/en/website/salon/","seller":{"@id":"https://gamochndi.ge/#organization"}}],"@type":"Service","url":"https://gamochndi.ge/en/website/salon/","name":"A website for your beauty salon","description":"A website for a beauty salon in Tbilisi: services and prices, photos of your work, online booking and showing up on Google. From 300 ₾.","areaServed":{"name":"Tbilisi","@type":"City"},"serviceType":"Website for a salon","@id":"https://gamochndi.ge/en/website/salon/#service","provider":{"@id":"https://gamochndi.ge/#organization"}}]}</script>
+<style>/* Small repairs for every page of the site, added to each page when it is built. */
+.gm.light .plan-alt b,
+.gm.light .calc-link b,
+.gm.light .fee-free,
+.gm.light main p a[href^='mailto:'] {
+  color: var(--text);
+}
+.gm .cx-live,
+.gm .cx-live * {
+  color: #15171c;
+}
+/* an open phone menu is not covered by the bottom bar and the chat */
+body:has(.mmenu:not([hidden])) :is(.mbar, #gc-fab, #gc-tip) {
+  visibility: hidden;
+}
+/* the chat's hint leaves by itself after ten seconds */
+#gc-tip {
+  animation: gcIn 0.35s ease-out, gc-tip-away 0.4s 10s forwards !important;
+}
+@keyframes gc-tip-away {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+/* the slight blur of the side cards stopped the page for a moment when they first appeared */
+#works .wk-it {
+  filter: none !important;
+}
+</style>
 </head>
 <body class="gm light en">
 <script>try{if(localStorage.getItem('gm-theme')==='dark'){document.body.classList.remove('light');document.body.classList.add('dark')}}catch(e){}if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.body.classList.add('io')}</script><script src="/assets/vt.js?v=1"></script>
