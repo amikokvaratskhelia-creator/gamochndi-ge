@@ -109,7 +109,8 @@ function gmQuizWa(D, L, biz, res){
       if (!f2.person) { er = U.errName; field = 'person'; }
       else if (!f2.business) { er = U.errBiz; field = 'business'; }
       else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f2.email)) { er = U.errEmail; field = 'email'; }
-      else if (f2.phone.replace(/\D/g, '').length < 9) { er = U.errPhone; field = 'phone'; }
+      else if (!f2.phone) { er = U.errPhone; field = 'phone'; }
+      else if (!gmPhone(form.querySelector('[name="phone"]'))) { var old = form.querySelector('.form-err:not(#q-phone-err)'); if (old) old.remove(); return; }
       else if (!f2.agree) { er = U.errAgree; field = 'agree'; }
       if (er) { renderForm(er); var el = holder.querySelector('[name="' + field + '"]'); if (el) el.focus(); return; }
       state.step = 1; render();
