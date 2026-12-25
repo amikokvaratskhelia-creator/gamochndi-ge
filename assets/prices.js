@@ -39,11 +39,8 @@
   // after 1 January: swap old amounts for new ones in the page text, now and in anything added later (chat, free check)
   document.documentElement.classList.add('prices-2027');
   var reList = /\b(300|600|999)\b(?=(?:,\s?\d{3,4})*,?\s(?:ან|და)\s\d{3,4}\s?₾)/g, reKa = /(^|[^\d])(\d{2,4})(\s?₾)/g, reEn = /\$(\d{2,4})(?!\d)/g;
-  // One-page also gets the monthly fee: add it where the text lists Start's fee next to it, and in the contact form option
-  var reOne = /((?:ერთგვერდიანი|One-page),? 300 ₾)(?=, (?:სტარტი|Start) 300 ₾ \+ (50 ₾(?:\/თვე| თვეში|\/month| a month)))/g, reOpt = /(ერთგვერდიანი|One-page), 300 ₾$/;
   function remap(t) {
-    return t.replace(reOne, '$1 + $2').replace(reOpt, '$& + 50 ₾' + (en ? '/month' : '/თვე'))
-      .replace(reList, function (num) { return MAP[num] || num; })
+    return t.replace(reList, function (num) { return MAP[num] || num; })
       .replace(reKa, function (a, pre, num, cur) { return a === '–300 ₾' ? a : pre + (MAP[num] || num) + cur; }) // 150–300 ₾ is what clients pay Meta, not our price
       .replace(reEn, function (a, num) { return '$' + (MAP[num] || num); });
   }

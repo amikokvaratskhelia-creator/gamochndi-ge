@@ -27,7 +27,7 @@ Gamochndi ეხმარება თბილისის მცირე ბ�
 
 ### ვებსაიტის დამზადება (https://gamochndi.ge/website/)
 
-ოთხი პაკეტი. თვიური გადასახადი არ აქვს ბიზნესს და პრემიუმს, სტარტს თვეში 50 ₾ ემატება. დომენს კლიენტი იხდის ცალკე. 1 იანვრიდან ერთგვერდიანი 400 ₾ + 50 ₾ თვეში, ბიზნესი 799 ₾.
+ოთხი პაკეტი. თვიური გადასახადი არ აქვს ბიზნესს და პრემიუმს, სტარტს თვეში 50 ₾ ემატება. დომენს კლიენტი იხდის ცალკე. 1 იანვრიდან ერთგვერდიანი 400 ₾ (თვიური გადასახადის გარეშე), ბიზნესი 799 ₾.
 
 - **ერთგვერდიანი: 300 ₾**, თვიური გადასახადის გარეშე. ერთგვერდიანი საინფორმაციო საიტი: ფასები, რუკა და დარეკვის ღილაკი, ტელეფონზე მორგებული. ონლაინ ჯავშნის გარეშე.
 - **სტარტი: 300 ₾** + 50 ₾ თვეში. იგივე, რაც ბიზნესი: რამდენიმე გვერდი, ლამაზი დიზაინი, ონლაინ ჯავშანი, ერთჯერადი SEO შედის.
@@ -137,7 +137,7 @@ Prices in this section are in Georgian lari (GEL, ₾), as shown on the Georgian
 
 ### Website design (https://gamochndi.ge/en/website/)
 
-Four plans. Business and Premium have no monthly fee; Start adds 50 ₾ a month. The client pays for the domain separately. From 1 January 2027 One-page is 400 ₾ + 50 ₾ a month and Business is 799 ₾.
+Four plans. Business and Premium have no monthly fee; Start adds 50 ₾ a month. The client pays for the domain separately. From 1 January 2027 One-page is 400 ₾ with no monthly fee and Business is 799 ₾.
 
 - **One-page: 300 ₾**, no monthly fee. One-page information website with prices, map and a call button, made for phones. No online booking.
 - **Start: 300 ₾** + 50 ₾ a month. Same as Business: several pages, polished design, online booking, one-time SEO included.
