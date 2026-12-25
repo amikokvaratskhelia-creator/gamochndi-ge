@@ -39,11 +39,15 @@
   // after 1 January: swap old amounts for new ones in the page text, now and in anything added later (chat, free check)
   document.documentElement.classList.add('prices-2027');
   var reList = /\b(300|600|999)\b(?=(?:,\s?\d{3,4})*,?\s(?:ან|და)\s\d{3,4}\s?₾)/g, reKa = /(^|[^\d])(\d{2,4})(\s?₾)/g, reEn = /\$(\d{2,4})(?!\d)/g;
+  function remap(t) {
+    return t.replace(reList, function (num) { return MAP[num] || num; })
+      .replace(reKa, function (a, pre, num, cur) { return a === '–300 ₾' ? a : pre + (MAP[num] || num) + cur; }) // 150–300 ₾ is what clients pay Meta, not our price
+      .replace(reEn, function (a, num) { return '$' + (MAP[num] || num); });
+  }
   function fix(node) {
     if (node.nodeType === 3) {
       var p = node.parentNode; if (!p || skip(p)) return;
-      var t = node.nodeValue, n = t.replace(reList, function (num) { return MAP[num] || num; }).replace(reKa, function (a, pre, num, cur) { return pre + (MAP[num] || num) + cur; })
-        .replace(reEn, function (a, num) { return '$' + (MAP[num] || num); });
+      var t = node.nodeValue, n = remap(t);
       if (n !== t) node.nodeValue = n;
       return;
     }
@@ -53,6 +57,9 @@
   }
   function run() { fix(document.body); }
   run();
+  document.title = remap(document.title);
+  // the contact form sends the option's value, not its text
+  Array.prototype.forEach.call(document.querySelectorAll('select[name="plan"] option[value]'), function (o) { o.value = remap(o.value); });
   if ('MutationObserver' in window) new MutationObserver(function (ms) {
     ms.forEach(function (m) { Array.prototype.forEach.call(m.addedNodes, fix); });
   }).observe(document.body, { childList: true, subtree: true });
