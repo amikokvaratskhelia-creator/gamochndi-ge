@@ -300,7 +300,7 @@
   }
 }
 </style>
-<script type="module" crossorigin src="/3d/index-BeUjXKh-.js"></script>
+<script type="module" crossorigin src="/3d/index-8b430179.js"></script>
 <style>/* Small repairs for every page of the site, added to each page when it is built. */
 .gm.light .plan-alt b,
 .gm.light .calc-link b,
@@ -431,8 +431,8 @@ img {
   font-size: 0.9375rem;
 }
 .journey {
-  height: calc(var(--screens) * 100vh);
-  height: calc(var(--screens) * 100lvh);
+  height: calc((var(--screens) - 1) * 50vh + 100vh);
+  height: calc((var(--screens) - 1) * 50lvh + 100lvh);
   background: var(--night);
   color: #fff;
 }
@@ -464,6 +464,10 @@ img {
 }
 [data-hold] .canvas {
   cursor: grab;
+}
+/* up and down scrolls the page, sideways turns the turbine */
+[data-hold] .stage {
+  touch-action: pan-y pinch-zoom;
 }
 [data-hold] .canvas:active {
   cursor: grabbing;
