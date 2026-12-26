@@ -1044,9 +1044,8 @@ html.vt-ink *,html.vt-ink *::before,html.vt-ink *::after{transition:none!importa
 
 /* round 3: the laptop flies in from the side and tells the story on its screen as you scroll */
 .rise{position:relative;overflow-x:clip}
-.rise-on{height:330vh}
 .rise-pin{position:relative}
-.rise-on .rise-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden}
+.rise-on .rise-pin{padding:72px 0;overflow:hidden}
 .rise-in{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:56px;align-items:center;width:100%}
 .rise-txt .h2{font-size:clamp(30px,3.4vw,48px)}
 .rise-txt .kicker{margin-bottom:12px}
@@ -1140,10 +1139,9 @@ html.vt-ink *,html.vt-ink *::before,html.vt-ink *::after{transition:none!importa
 .rs-count b{color:#FFD500;font-size:3.4cqw;font-weight:800}
 .rise-on .rs-count:not(.on){opacity:0;transform:translateX(12cqw)}
 .rise:not(.rise-on) .rs-chat,.rise:not(.rise-on) .wf{display:none}
-@media (max-width:1000px){.rise-in{grid-template-columns:minmax(0,1fr);gap:28px}.rise-on{height:300vh}.rise-txt{text-align:left}}
+@media (max-width:1000px){.rise-in{grid-template-columns:minmax(0,1fr);gap:28px}.rise-txt{text-align:left}}
 @media (max-width:720px){
- .rise-on{height:300vh}
- .rise-on .rise-pin{align-items:flex-start;padding:80px 0 72px}
+ .rise-on .rise-pin{padding:48px 0}
  .rise-stage{margin:0 -6px}
  .rlap-scr{aspect-ratio:16/13}
  .rs-msgs{font-size:3.5cqw;gap:2.2cqw;padding:3.4cqw}
