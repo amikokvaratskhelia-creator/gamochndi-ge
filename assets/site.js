@@ -235,13 +235,44 @@
     } catch (x) {}
     fbq('track', 'Lead', { content_name: source });
   };
+  /* Phone check shared by every form (check.js uses it too). It only catches obvious typos, it cannot tell whether a number is in service.
+     OK: Georgian mobiles and landlines, with or without +995 / 0, a 7-digit Tbilisi landline, and foreign numbers. */
+  function phoneOk(v) {
+    var s = v.replace(/[^\d+]/g, ''), plus = /^(\+|00)/.test(s), d = s.replace(/\D/g, '');
+    if (s.charAt(0) !== '+' && plus) d = d.slice(2);
+    if (/^995/.test(d)) return /^9950?[34578]\d{8}$/.test(d);
+    if (plus) return /^[1-9]\d{7,14}$/.test(d) && !/^(\d)\1+$/.test(d);
+    if (/^0?[34578]\d{8}$/.test(d) || /^2\d{6}$/.test(d)) return true;
+    /* 10 digits starting with 5 is a Georgian mobile with one digit too many */
+    return /^\d{10,15}$/.test(d) && !/^0?5\d{9}$/.test(d) && !/^(\d)\1+$/.test(d);
+  }
+  /* true if the number is fine; if not, shows a message under the field and moves the cursor there */
+  window.gmPhone = function (inp) {
+    /* the split lets "599 12 34 56, Nino" or two numbers in one field through */
+    var ok = [inp.value].concat(inp.value.split(/[^\d\s().+-]+/)).some(phoneOk), id = inp.id + '-err', msg = document.getElementById(id);
+    if (ok) return true;
+    if (!msg) {
+      msg = document.createElement('p'); msg.id = id; msg.className = 'form-err'; msg.setAttribute('role', 'alert');
+      msg.style.color = '#D9482F'; /* .form-err is too pale to read on the light theme */
+      inp.parentNode.appendChild(msg);
+      inp.setAttribute('aria-describedby', id);
+      inp.addEventListener('input', function () { msg.hidden = true; inp.removeAttribute('aria-invalid'); });
+    }
+    msg.textContent = document.documentElement.lang === 'en'
+      ? 'Please check the number. Example: 599 12 34 56. For a foreign number, add the country code, e.g. +44.'
+      : 'გადაამოწმეთ ნომერი. მაგ.: 599 12 34 56. უცხოური ნომერი ჩაწერეთ ქვეყნის კოდით, მაგ.: +44.';
+    msg.hidden = false; inp.setAttribute('aria-invalid', 'true'); inp.focus();
+    return false;
+  };
   Array.prototype.forEach.call(document.querySelectorAll('form[data-netlify],form[data-demo],form[name="contact"]'), function (f) {
     var box = f.parentNode, done = box.querySelector('.done-wrap'), err = f.querySelector('.form-err');
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       if (err) err.hidden = true;
       /* forms go to Formspree: the site is on Cloudflare Pages, which has no form handling */
-      var fd = new FormData(f); if (fd.get('bot-field')) { f.hidden = true; if (done) { done.hidden = false; gmCheck(done); } return; } fd.delete('bot-field'); if (!fd.get('_subject')) fd.append('_subject', 'gamochndi.ge: ' + (f.getAttribute('name') || 'form'));
+      var fd = new FormData(f); if (fd.get('bot-field')) { f.hidden = true; if (done) { done.hidden = false; gmCheck(done); } return; }
+      var ph = f.querySelector('input[name="phone"]'); if (ph && !gmPhone(ph)) return;
+      fd.delete('bot-field'); if (!fd.get('_subject')) fd.append('_subject', 'gamochndi.ge: ' + (f.getAttribute('name') || 'form'));
       fetch((window.GM_FORM_URL || 'https://formspree.io/f/xnpvdowb'), { method: 'POST', headers: { 'Accept': 'application/json' }, body: fd })
         .then(function (r) { if (!r.ok) throw new Error(r.status); f.hidden = true; if (done) { done.hidden = false; gmCheck(done); } gmLead(f.hasAttribute('data-demo') ? 'demo form' : 'contact form'); })
         .catch(function () { if (err) err.hidden = false; });
