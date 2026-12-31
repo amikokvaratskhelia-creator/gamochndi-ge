@@ -39,11 +39,16 @@
   // after 1 January: swap old amounts for new ones in the page text, now and in anything added later (chat, free check)
   document.documentElement.classList.add('prices-2027');
   var reList = /\b(300|600|999)\b(?=(?:,\s?\d{3,4})*,?\s(?:ან|და)\s\d{3,4}\s?₾)/g, reKa = /(^|[^\d])(\d{2,4})(\s?₾)/g, reEn = /\$(\d{2,4})(?!\d)/g;
+  function swap(t) {
+    return t.replace(reList, function (num) { return MAP[num] || num; }).replace(reKa, function (a, pre, num, cur, at, all) {
+        if (num === '300' && /150\s?[–-]\s?$/.test(all.slice(0, at + pre.length))) return a; // what clients pay Meta, not our price
+        return pre + (MAP[num] || num) + cur; })
+      .replace(reEn, function (a, num) { return '$' + (MAP[num] || num); });
+  }
   function fix(node) {
     if (node.nodeType === 3) {
       var p = node.parentNode; if (!p || skip(p)) return;
-      var t = node.nodeValue, n = t.replace(reList, function (num) { return MAP[num] || num; }).replace(reKa, function (a, pre, num, cur) { return pre + (MAP[num] || num) + cur; })
-        .replace(reEn, function (a, num) { return '$' + (MAP[num] || num); });
+      var t = node.nodeValue, n = swap(t);
       if (n !== t) node.nodeValue = n;
       return;
     }
@@ -53,6 +58,8 @@
   }
   function run() { fix(document.body); }
   run();
+  document.title = swap(document.title);
+  Array.prototype.forEach.call(document.querySelectorAll('meta[name="description"],meta[property="og:title"],meta[property="og:description"]'), function (m) { m.setAttribute('content', swap(m.getAttribute('content') || '')); });
   if ('MutationObserver' in window) new MutationObserver(function (ms) {
     ms.forEach(function (m) { Array.prototype.forEach.call(m.addedNodes, fix); });
   }).observe(document.body, { childList: true, subtree: true });
