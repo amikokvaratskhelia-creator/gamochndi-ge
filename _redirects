@@ -1,0 +1,11 @@
+# Old addresses Google still knows. Exact pages first, then the catch-all.
+/terms /privacy/ 301
+/terms/ /privacy/ 301
+/examples/cafe/* /website/cafe/ 301
+/examples/barber/* /website/barbershop/ 301
+/examples/clinic/* /website/clinic/ 301
+/examples/* /works/ 301
+
+# Unfinished draft page, linked from the chat. Delete these lines once its text is written.
+/website/online-booking/ /website/ 302
+/en/website/online-booking/ /en/website/ 302
