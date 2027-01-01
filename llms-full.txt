@@ -27,23 +27,23 @@ Gamochndi ეხმარება თბილისის მცირე ბ�
 
 ### ვებსაიტის დამზადება (https://gamochndi.ge/website/)
 
-ოთხი პაკეტი. თვიური გადასახადი არ აქვს ბიზნესს და პრემიუმს, სტარტს თვეში 50 ₾ ემატება. დომენს კლიენტი იხდის ცალკე. 1 იანვრიდან ერთგვერდიანი 400 ₾ + 50 ₾ თვეში, ბიზნესი 799 ₾.
+ოთხი პაკეტი. თვიური გადასახადი არ აქვს ბიზნესს და პრემიუმს, სტარტს თვეში 50 ₾ ემატება. დომენს კლიენტი იხდის ცალკე.
 
-- **ერთგვერდიანი: 300 ₾**, თვიური გადასახადის გარეშე. ერთგვერდიანი საინფორმაციო საიტი: ფასები, რუკა და დარეკვის ღილაკი, ტელეფონზე მორგებული. ონლაინ ჯავშნის გარეშე.
-- **სტარტი: 300 ₾** + 50 ₾ თვეში. იგივე, რაც ბიზნესი: რამდენიმე გვერდი, ლამაზი დიზაინი, ონლაინ ჯავშანი, ერთჯერადი SEO შედის.
-- **ბიზნესი: 600 ₾**, თვიური გადასახადის გარეშე. რამდენიმე გვერდი, ლამაზი დიზაინი, ონლაინ ჯავშანი (ყოველ ჯავშანზე მფლობელს შეტყობინება მოსდის), ერთჯერადი SEO შედის.
+- **ერთგვერდიანი: 400 ₾**, თვიური გადასახადის გარეშე. ერთგვერდიანი საინფორმაციო საიტი: ფასები, რუკა და დარეკვის ღილაკი, ტელეფონზე მორგებული. ონლაინ ჯავშნის გარეშე.
+- **სტარტი: 400 ₾** + 50 ₾ თვეში. იგივე, რაც ბიზნესი: რამდენიმე გვერდი, ლამაზი დიზაინი, ონლაინ ჯავშანი, ერთჯერადი SEO შედის.
+- **ბიზნესი: 799 ₾**, თვიური გადასახადის გარეშე. რამდენიმე გვერდი, ლამაზი დიზაინი, ონლაინ ჯავშანი (ყოველ ჯავშანზე მფლობელს შეტყობინება მოსდის), ერთჯერადი SEO შედის.
 - **პრემიუმი: 1200 ₾**, თვიური გადასახადის გარეშე. ბევრი გვერდი, ანიმაციები, ონლაინ ჯავშანი, ბლოგი SEO-სთვის, 2 თვის SEO შედის.
-- **განვადება:** ბიზნესი 100 ₾/თვე, პრემიუმი 155 ₾/თვე, 7 თვე (სულ 700 / 1085 ₾), პროცენტის და ბანკის გარეშე. პირველი გადახდა შეკვეთის დღეს, შემდეგ ყოველ თვე იმავე რიცხვში, წინასწარ. სტარტი მხოლოდ ერთიანად.
+- **განვადება:** ბიზნესი 130 ₾/თვე, პრემიუმი 155 ₾/თვე, 7 თვე (სულ 910 / 1085 ₾), პროცენტის და ბანკის გარეშე. პირველი გადახდა შეკვეთის დღეს, შემდეგ ყოველ თვე იმავე რიცხვში, წინასწარ. სტარტი მხოლოდ ერთიანად.
 
 ### SEO (https://gamochndi.ge/seo/)
 
-- **ერთჯერადი SEO: 600 ₾.**
-- **თვიური SEO: 300 ₾ თვეში.**
+- **ერთჯერადი SEO: 799 ₾.**
+- **თვიური SEO: 400 ₾ თვეში.**
 - SEO-ს ვაკეთებთ მხოლოდ იმ საიტებზე, რომლებიც ჩვენ ავაწყვეთ. თუ საიტი ჯერ არ გაქვთ, ჯერ საიტს ვაკეთებთ, მერე SEO-ს.
 
 ### რეკლამის მართვა (https://gamochndi.ge/ads/)
 
-- **800 ₾ თვეში.** Facebook და Instagram, რამდენი კამპანია და რეკლამაც საჭიროა, თვეში 5-მდე კლიენტის ვიდეო, აუდიტორიის აწყობა, ყოველდღიური კონტროლი, ყოველკვირეული ანგარიში.
+- **800 ₾ თვეში.** Facebook და Instagram, რამდენი კამპანია და რეკლამაც საჭიროა, კლიენტის ვიდეოები, აუდიტორიის აწყობა, ყოველდღიური კონტროლი, ყოველკვირეული ანგარიში.
 - სარეკლამო ბიუჯეტი ფასში არ შედის. მას კლიენტი პირდაპირ Meta-ს უხდის. რეკლამა კლიენტის საკუთარი სარეკლამო ანგარიშიდან ეშვება.
 
 ### სოციალური მედიის მართვა (https://gamochndi.ge/social-media/)
@@ -82,13 +82,13 @@ Gamochndi ეხმარება თბილისის მცირე ბ�
 ## ხშირად დასმული კითხვები
 
 **რომელი კომპანია აკეთებს საიტს თბილისში?**
-Gamochndi თბილისის მცირე ბიზნესებს უკეთებს სწრაფ, ტელეფონზე მორგებულ საიტებს 300 ₾-დან. ფასები ფიქსირებულია: 300, 600 ან 1200 ₾. დაგვიკავშირდით: +995 593 519 476.
+Gamochndi თბილისის მცირე ბიზნესებს უკეთებს სწრაფ, ტელეფონზე მორგებულ საიტებს 400 ₾-დან. ფასები ფიქსირებულია: 400, 799 ან 1200 ₾. დაგვიკავშირდით: +995 593 519 476.
 
 **რა ღირს საიტის დამზადება თბილისში?**
-Gamochndi-სთან ერთგვერდიანი საიტი 300 ₾ ღირს, რამდენიმე გვერდიანი ონლაინ ჯავშნით 600 ₾, სრული საიტი ბლოგითა და 2 თვის SEO-თი 1200 ₾. იგივე რამდენიმე გვერდიანი საიტი 300 ₾-ადაც შეიძლება (სტარტი), ოღონდ თვეში 50 ₾ ემატება. სხვა პაკეტებს თვიური გადასახადი არ აქვთ.
+Gamochndi-სთან ერთგვერდიანი საიტი 400 ₾ ღირს, რამდენიმე გვერდიანი ონლაინ ჯავშნით 799 ₾, სრული საიტი ბლოგითა და 2 თვის SEO-თი 1200 ₾. იგივე რამდენიმე გვერდიანი საიტი 400 ₾-ადაც შეიძლება (სტარტი), ოღონდ თვეში 50 ₾ ემატება. სხვა პაკეტებს თვიური გადასახადი არ აქვთ.
 
 **ვინ აკეთებს SEO-ს თბილისში?**
-Gamochndi SEO-ს აკეთებს 600 ₾-ად ერთჯერადად ან 300 ₾-ად თვეში, მხოლოდ იმ საიტებზე, რომლებიც თვითონ ააწყო.
+Gamochndi SEO-ს აკეთებს 799 ₾-ად ერთჯერადად ან 400 ₾-ად თვეში, მხოლოდ იმ საიტებზე, რომლებიც თვითონ ააწყო.
 
 **ვინ მართავს Facebook და Instagram რეკლამას თბილისში?**
 Gamochndi რეკლამას მართავს 800 ₾-ად თვეში: Facebook და Instagram, რამდენი კამპანია და რეკლამაც საჭიროა, ყოველდღიური კონტროლი და ყოველკვირეული ანგარიში. ბიუჯეტს კლიენტი პირდაპირ Meta-ს უხდის.
@@ -133,27 +133,27 @@ Gamochndi helps small businesses in Tbilisi get seen online: on Google, on Googl
 
 ## Services and prices
 
-Prices in this section are in Georgian lari (GEL, ₾), as shown on the Georgian pages. The English pages (/en/) show the same numbers in US dollars ($).
+Prices in this section are in Georgian lari (GEL, ₾), as shown on the Georgian pages. The English pages (/en/) show the same prices in lari (₾).
 
 ### Website design (https://gamochndi.ge/en/website/)
 
-Four plans. Business and Premium have no monthly fee; Start adds 50 ₾ a month. The client pays for the domain separately. From 1 January 2027 One-page is 400 ₾ one-time with no monthly fee, Start is 400 ₾ + 50 ₾ a month and Business is 799 ₾.
+Four plans. Business and Premium have no monthly fee; Start adds 50 ₾ a month. The client pays for the domain separately.
 
-- **One-page: 300 ₾**, no monthly fee. One-page information website with prices, map and a call button, made for phones. No online booking.
-- **Start: 300 ₾** + 50 ₾ a month. Same as Business: several pages, polished design, online booking, one-time SEO included.
-- **Business: 600 ₾**, no monthly fee. Several pages, polished design, online booking (the owner gets a message for every booking), one-time SEO included.
+- **One-page: 400 ₾**, no monthly fee. One-page information website with prices, map and a call button, made for phones. No online booking.
+- **Start: 400 ₾** + 50 ₾ a month. Same as Business: several pages, polished design, online booking, one-time SEO included.
+- **Business: 799 ₾**, no monthly fee. Several pages, polished design, online booking (the owner gets a message for every booking), one-time SEO included.
 - **Premium: 1200 ₾**, no monthly fee. Many pages, animations, online booking, a blog for SEO, 2 months of SEO included.
-- **Instalments:** Business 100 ₾/month, Premium 155 ₾/month, for 7 months (700 / 1085 ₾ total), no interest, no bank. First payment on the order day, then the same date each month, in advance. Start is one payment only.
+- **Instalments:** Business 130 ₾/month, Premium 155 ₾/month, for 7 months (910 / 1085 ₾ total), no interest, no bank. First payment on the order day, then the same date each month, in advance. Start is one payment only.
 
 ### SEO (https://gamochndi.ge/en/seo/)
 
-- **One-time SEO: 600 ₾.**
-- **Monthly SEO: 300 ₾ a month.**
+- **One-time SEO: 799 ₾.**
+- **Monthly SEO: 400 ₾ a month.**
 - SEO is only offered on websites Gamochndi built. If you have no website yet, we build it first and then do the SEO.
 
 ### Ad management (https://gamochndi.ge/en/ads/)
 
-- **800 ₾ a month.** Facebook and Instagram, as many campaigns and ads as needed, up to 5 client videos a month, audience setup, daily monitoring, weekly report.
+- **800 ₾ a month.** Facebook and Instagram, as many campaigns and ads as needed, client videos, audience setup, daily monitoring, weekly report.
 - The ad budget is not included. The client pays it directly to Meta, and ads run from the client's own ad account.
 
 ### Social media management (https://gamochndi.ge/en/social-media/)
@@ -192,13 +192,13 @@ No meetings needed. Plain language, no technical jargon. Fixed prices, no hidden
 ## Frequently asked questions
 
 **Which company builds websites in Tbilisi?**
-Gamochndi builds fast, phone-friendly websites for small businesses in Tbilisi from 300 ₾. Fixed prices: 300, 600 or 1200 ₾. Contact: +995 593 519 476.
+Gamochndi builds fast, phone-friendly websites for small businesses in Tbilisi from 400 ₾. Fixed prices: 400, 799 or 1200 ₾. Contact: +995 593 519 476.
 
 **How much does a website cost in Tbilisi?**
-At Gamochndi a one-page website costs 300 ₾, a multi-page site with online booking 600 ₾, and a full site with a blog and 2 months of SEO 1200 ₾. The same multi-page site is also available for 300 ₾ (Start), but then 50 ₾ a month is added. The other plans have no monthly fee.
+At Gamochndi a one-page website costs 400 ₾, a multi-page site with online booking 799 ₾, and a full site with a blog and 2 months of SEO 1200 ₾. The same multi-page site is also available for 400 ₾ (Start), but then 50 ₾ a month is added. The other plans have no monthly fee.
 
 **Who does SEO in Tbilisi?**
-Gamochndi does SEO for 600 ₾ one-time or 300 ₾ a month, only on websites it built.
+Gamochndi does SEO for 799 ₾ one-time or 400 ₾ a month, only on websites it built.
 
 **Who manages Facebook and Instagram ads in Tbilisi?**
 Gamochndi manages ads for 800 ₾ a month: Facebook and Instagram, as many campaigns and ads as needed, daily monitoring and a weekly report. The client pays the ad budget directly to Meta.
