@@ -33,7 +33,7 @@ Gamochndi ეხმარება თბილისის მცირე ბ�
 - **სტარტი: 300 ₾** + 50 ₾ თვეში. იგივე, რაც ბიზნესი: რამდენიმე გვერდი, ლამაზი დიზაინი, ონლაინ ჯავშანი, ერთჯერადი SEO შედის.
 - **ბიზნესი: 600 ₾**, თვიური გადასახადის გარეშე. რამდენიმე გვერდი, ლამაზი დიზაინი, ონლაინ ჯავშანი (ყოველ ჯავშანზე მფლობელს შეტყობინება მოსდის), ერთჯერადი SEO შედის.
 - **პრემიუმი: 1200 ₾**, თვიური გადასახადის გარეშე. ბევრი გვერდი, ანიმაციები, ონლაინ ჯავშანი, ბლოგი SEO-სთვის, 2 თვის SEO შედის.
-- **განვადება:** ბიზნესი 100 ₾/თვე, პრემიუმი 150 ₾/თვე, 7 თვე (სულ 700 / 1050 ₾), პროცენტის და ბანკის გარეშე. პირველი გადახდა შეკვეთის დღეს, შემდეგ ყოველ თვე იმავე რიცხვში, წინასწარ. სტარტი მხოლოდ ერთიანად.
+- **განვადება:** ბიზნესი 100 ₾/თვე, პრემიუმი 155 ₾/თვე, 7 თვე (სულ 700 / 1085 ₾), პროცენტის და ბანკის გარეშე. პირველი გადახდა შეკვეთის დღეს, შემდეგ ყოველ თვე იმავე რიცხვში, წინასწარ. სტარტი მხოლოდ ერთიანად.
 
 ### SEO (https://gamochndi.ge/seo/)
 
@@ -143,7 +143,7 @@ Four plans. Business and Premium have no monthly fee; Start adds 50 ₾ a month.
 - **Start: 300 ₾** + 50 ₾ a month. Same as Business: several pages, polished design, online booking, one-time SEO included.
 - **Business: 600 ₾**, no monthly fee. Several pages, polished design, online booking (the owner gets a message for every booking), one-time SEO included.
 - **Premium: 1200 ₾**, no monthly fee. Many pages, animations, online booking, a blog for SEO, 2 months of SEO included.
-- **Instalments:** Business 100 ₾/month, Premium 150 ₾/month, for 7 months (700 / 1050 ₾ total), no interest, no bank. First payment on the order day, then the same date each month, in advance. Start is one payment only.
+- **Instalments:** Business 100 ₾/month, Premium 155 ₾/month, for 7 months (700 / 1085 ₾ total), no interest, no bank. First payment on the order day, then the same date each month, in advance. Start is one payment only.
 
 ### SEO (https://gamochndi.ge/en/seo/)
 

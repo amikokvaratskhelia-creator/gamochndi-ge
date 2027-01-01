@@ -5,7 +5,7 @@
    text that only holds until 31 Dec sits in [data-ny-only]. data-was on a price overrides the struck 1 January label. */
 (function () {
   var END = new Date('2027-01-01T00:00:00+04:00').getTime();
-  var MAP = { 300: 400, 600: 799, 999: 1200, 1000: 1299, 1500: 1999, 100: 130, 150: 200, 700: 910, 1050: 1400 };
+  var MAP = { 300: 400, 600: 799, 999: 1200, 1000: 1299, 1500: 1999, 100: 130, 150: 155, 700: 910, 1050: 1085 };
   var en = document.body.classList.contains('en'), after = Date.now() >= END;
   window.GM_PRICE_AFTER = after;
   window.gmPrice = function (n) { return after && MAP[n] ? MAP[n] : n; };

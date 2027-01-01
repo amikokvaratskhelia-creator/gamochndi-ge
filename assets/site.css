@@ -1193,3 +1193,7 @@ html:not(.prices-2027) [data-2027-only]{display:none!important}
 
 /* 2026-12-21: short hero subtitle on phones only */
 .hx-short{display:none}
+
+/* the laptop stays on screen while the scroll plays its story (rise.js) */
+.rise.rise-on{height:320vh;overflow:visible}
+.rise-on .rise-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding:0;overflow:hidden}
